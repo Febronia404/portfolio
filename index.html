@@ -3,489 +3,536 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Febronia Marco</title>
-<meta name="description" content="Febronia Marco, AI student. Robotics, machine learning and software projects, with code and live links.">
+<title>Febronia Marco · AI student</title>
+<meta name="description" content="Febronia Marco, second-year Artificial Intelligence student at Kafrelsheikh University. Robotics, machine learning and software projects, with code and live links.">
+<meta name="theme-color" content="#080f1c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --cream:#0c1826;
-    --cream-2:#112134;
-    --blush:#16283d;
-    --blush-2:#2c4866;
-    --rose:#e9a3bb;
-    --rose-ink:#f3c0d0;
-    --plum:#f4ecf1;
-    --ink:#e9eef5;
-    --soft:#a7b7c9;
-    --rule:rgba(233,163,187,.18);
-    --serif:"Palatino Linotype","Book Antiqua",Palatino,"Iowan Old Style",Georgia,serif;
+    --navy:#080f1c;
+    --navy-2:#0b1524;
+    --panel:#0e1a2b;
+    --mint:#6fe9c6;
+    --mint-deep:#3fc9a6;
+    --lav:#b8a6f7;
+    --lav-soft:#cdc0ff;
+    --ink:#eaf1f9;
+    --soft:#9db0c6;
+    --dim:#7387a0;
+    --rule:rgba(157,176,198,.16);
+    --rule-2:rgba(157,176,198,.28);
+    --serif:"Instrument Serif","Iowan Old Style",Palatino,Georgia,serif;
     --sans:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
-    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --ease:cubic-bezier(.22,.61,.36,1);
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
-  a{color:var(--rose-ink);text-decoration:none}
-  a:hover{text-decoration:underline;text-underline-offset:.2em}
+  html{scroll-behavior:smooth;scroll-padding-top:96px}
+  body{
+    margin:0;background:var(--navy);color:var(--ink);
+    font-family:var(--sans);font-weight:400;font-size:17px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(157,176,198,.055) 1px, transparent 0),
+      radial-gradient(1200px 700px at 78% -8%, rgba(111,233,198,.10), transparent 62%),
+      radial-gradient(900px 600px at 8% 12%, rgba(184,166,247,.09), transparent 60%),
+      radial-gradient(700px 500px at 50% 110%, rgba(111,233,198,.05), transparent 65%);
+    background-attachment:fixed;
+    background-size:34px 34px,auto,auto,auto;
+  }
+  a{color:var(--mint);text-decoration:none;transition:color .25s var(--ease)}
+  a:hover{color:var(--mint-deep)}
   img{max-width:100%;display:block}
-  .wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;margin:0}
+  p{margin:0}
+  ::selection{background:rgba(111,233,198,.28)}
+  :focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:4px}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+  .eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--mint)}
+  .eyebrow.lav{color:var(--lav)}
 
   /* nav */
-  .nav{position:sticky;top:0;z-index:60;background:rgba(12,24,38,.9);backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--rule)}
-  .nav .inner{display:flex;align-items:center;justify-content:space-between;gap:24px;height:70px}
-  .mark{font-family:var(--serif);font-size:1.3rem;letter-spacing:.02em;color:var(--plum)}
-  .mark span{color:var(--rose)}
-  .nav nav{display:flex;gap:28px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
-  .nav nav a{color:inherit}
-  .nav nav a:hover{color:var(--rose-ink);text-decoration:none}
-  .say{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:#22101a;background:var(--rose);padding:11px 20px;border-radius:999px;white-space:nowrap;font-weight:600}
-  .say:hover{background:var(--plum);text-decoration:none}
+  .nav{position:sticky;top:0;z-index:80;background:rgba(8,15,28,.82);backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid var(--rule)}
+  .nav .inner{display:flex;align-items:center;justify-content:space-between;gap:28px;height:74px}
+  .brand{display:flex;align-items:center;gap:12px;color:var(--ink);font-family:var(--serif);font-size:1.35rem}
+  .brand:hover{color:var(--ink)}
+  .brand i{width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(111,233,198,.16);display:block}
+  .nav nav{display:flex;gap:34px;font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase}
+  .nav nav a{color:var(--soft);position:relative;padding:6px 0}
+  .nav nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--mint);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+  .nav nav a:hover{color:var(--ink)}
+  .nav nav a:hover::after,.nav nav a.active::after{transform:scaleX(1)}
+  .nav nav a.active{color:var(--mint)}
+  .nav .cv{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);background:var(--mint);padding:12px 20px;border-radius:999px;transition:background .25s var(--ease),transform .25s var(--ease),box-shadow .25s var(--ease)}
+  .nav .cv:hover{background:var(--mint-deep);color:var(--navy);transform:translateY(-1px);box-shadow:0 10px 24px -12px rgba(111,233,198,.8)}
+  .burger{display:none;background:none;border:1px solid var(--rule-2);border-radius:9px;padding:9px 11px;color:var(--ink);cursor:pointer}
+  .burger span{display:block;width:18px;height:1.5px;background:currentColor;margin:4px 0;transition:transform .3s var(--ease),opacity .2s}
+  .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
+  .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
 
   /* hero */
-  .hero{padding:72px 0 40px}
-  .hero .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
-  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--rose-ink)}
-  .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--rose);display:inline-block}
-  h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.9rem,6vw,4.5rem);line-height:1.02;letter-spacing:-.01em;margin:18px 0 0;color:var(--plum)}
-  h1 em{display:block;font-style:italic;color:var(--rose)}
-  .lede{font-size:1.12rem;color:var(--soft);margin:22px 0 0;max-width:33ch}
-  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-  .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:999px;font-size:.88rem;letter-spacing:.04em;border:1px solid transparent;transition:transform .25s ease,background .25s ease,color .25s ease,border-color .25s ease}
-  .btn:hover{text-decoration:none;transform:translateY(-1px)}
-  .btn.solid{background:var(--rose);color:#22101a;font-weight:600}
-  .btn.solid:hover{background:var(--plum)}
-  .btn.ghost{border-color:var(--blush-2);color:var(--ink)}
-  .btn.ghost:hover{border-color:var(--rose);color:var(--rose-ink)}
-  .portrait{position:relative}
-  .arch{overflow:hidden;border-radius:50% 50% 12px 12px / 42% 42% 12px 12px;border:1px solid var(--rule)}
-  .arch img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 22%}
-  .pill{position:absolute;font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;padding:9px 15px;border-radius:999px;background:rgba(12,24,38,.86);border:1px solid var(--rule);color:var(--rose-ink)}
-  .pill.one{top:16%;right:-10px}
-  .pill.two{bottom:9%;left:-14px}
+  .hero{position:relative;overflow:hidden;padding:104px 0 96px}
+  .hero .inner{display:grid;grid-template-columns:1.06fr .94fr;gap:60px;align-items:center}
+  .hero .tag{display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--mint)}
+  .hero .tag::before{content:"";width:26px;height:1px;background:var(--mint);display:block}
+  .hero h1{font-size:clamp(2.9rem,5.4vw,4.6rem);line-height:1.03;margin:26px 0 0;max-width:14ch}
+  .hero h1 em{font-style:italic;color:var(--mint)}
+  .hero .sub{margin:26px 0 0;font-family:var(--mono);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--lav)}
+  .hero .lead{margin:22px 0 0;max-width:46ch;color:var(--soft);font-size:1.06rem;font-weight:300}
+  .hero .acts{display:flex;flex-wrap:wrap;gap:14px;margin:38px 0 0}
+  .btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:15px 26px;border-radius:999px;border:1px solid transparent;transition:background .28s var(--ease),color .28s var(--ease),border-color .28s var(--ease),transform .28s var(--ease),box-shadow .28s var(--ease)}
+  .btn.primary{background:var(--mint);color:#06121c}
+  .btn.primary:hover{background:var(--mint-deep);color:#06121c;transform:translateY(-2px);box-shadow:0 16px 34px -18px rgba(111,233,198,.9)}
+  .btn.ghost{border-color:var(--rule-2);color:var(--ink)}
+  .btn.ghost:hover{border-color:var(--lav);color:var(--lav-soft);transform:translateY(-2px)}
+  .btn svg{width:14px;height:14px}
+  .hero .art{position:relative;aspect-ratio:1/1;width:100%}
+  .hero .art svg{width:100%;height:100%;overflow:visible}
+  .node-pulse{animation:pulse 6s ease-in-out infinite;transform-origin:center}
+  .node-pulse.d2{animation-delay:1.6s}
+  .node-pulse.d3{animation-delay:3.2s}
+  @keyframes pulse{0%,100%{opacity:.35;r:3}50%{opacity:1;r:4.6}}
+  .flow{stroke-dasharray:5 9;animation:dash 9s linear infinite}
+  @keyframes dash{to{stroke-dashoffset:-140}}
 
-  /* section shell */
-  section{padding:70px 0}
-  .label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--rose-ink);margin-bottom:16px}
-  h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,3.4vw,2.6rem);line-height:1.15;color:var(--plum);margin:0}
-  .shead{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:end;margin-bottom:44px}
-  .shead p{margin:0;color:var(--soft)}
+  /* sections */
+  section{position:relative}
+  .sec{padding:96px 0}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;border-bottom:1px solid var(--rule);padding-bottom:22px;margin-bottom:56px}
+  .sec-head h2{font-size:clamp(1.9rem,3.2vw,2.7rem)}
+  .sec-head h2 em{font-style:italic;color:var(--lav)}
+  .sec-head .meta{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
 
-  /* project rows */
-  .rows{display:grid;gap:34px}
-  .row{display:grid;grid-template-columns:1.15fr .85fr;gap:0;background:var(--cream-2);border:1px solid var(--rule);border-radius:14px;overflow:hidden;transition:border-color .3s ease,transform .3s ease}
-  .row:hover{border-color:rgba(233,163,187,.42);transform:translateY(-2px)}
-  .row .shot{position:relative;overflow:hidden;background:#0a1420;min-height:300px}
-  .row .shot img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-  .row:hover .shot img{transform:scale(1.035)}
-  .row .shot.phone{display:flex;align-items:center;justify-content:center;padding:26px;background:radial-gradient(120% 90% at 50% 15%, #16283d 0%, #0a1420 70%)}
-  .row .shot.phone img{width:auto;height:auto;max-height:430px;max-width:100%;object-fit:contain;border-radius:12px;box-shadow:0 18px 44px rgba(0,0,0,.5)}
-  .row .shot.wide img{object-fit:contain;object-position:center center}
-  .row .shot.tall img{object-position:center top}
-  .row .body{padding:34px 34px 30px;display:flex;flex-direction:column;justify-content:center}
-  .row h3{font-family:var(--serif);font-weight:400;font-size:1.6rem;line-height:1.2;margin:0 0 10px;color:var(--plum)}
-  .row p{margin:0;color:var(--soft)}
-  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0 22px}
-  .chips span{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--rose-ink);border:1px solid var(--rule);border-radius:999px;padding:5px 11px}
-  .row .links{display:flex;gap:18px;align-items:center;font-size:.86rem;letter-spacing:.04em}
-  .row .links button{all:unset;cursor:pointer;color:var(--rose-ink);font-size:.86rem;letter-spacing:.04em;border-bottom:1px solid var(--rule);padding-bottom:2px}
-  .row .links button:hover{border-color:var(--rose)}
-  .row .links a{border-bottom:1px solid var(--rule);padding-bottom:2px}
-  .row .links a:hover{text-decoration:none;border-color:var(--rose)}
-  .kind{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);display:block;margin-bottom:12px}
+  /* projects */
+  .proj{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:52px 0;border-top:1px solid var(--rule)}
+  .proj:first-of-type{border-top:0;padding-top:0}
+  .proj.rev .shot{order:2}
+  .shot{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--rule);background:linear-gradient(155deg,#101f33,#0a1421);aspect-ratio:16/11;transition:transform .5s var(--ease),border-color .5s var(--ease),box-shadow .5s var(--ease)}
+  .proj:hover .shot{transform:translateY(-4px);border-color:rgba(111,233,198,.34);box-shadow:0 26px 60px -38px rgba(0,0,0,.9)}
+  .shot img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform 1s var(--ease)}
+  .proj:hover .shot img{transform:scale(1.035)}
+  .shot.contain img{object-fit:contain;object-position:center center;padding:16px}
+  .shot.phone img{object-fit:contain;object-position:center center;padding:20px 20px 0}
+  .cap{position:absolute;left:14px;bottom:13px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);background:rgba(8,15,28,.78);border:1px solid var(--rule);border-radius:999px;padding:5px 10px;backdrop-filter:blur(6px)}
+  .txt .idx{font-family:var(--mono);font-size:11.5px;letter-spacing:.22em;color:var(--mint)}
+  .txt h3{font-size:clamp(1.55rem,2.5vw,2.1rem);line-height:1.15;margin:12px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+  .badge{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--lav);border:1px solid rgba(184,166,247,.4);border-radius:999px;padding:4px 9px;transform:translateY(-2px)}
+  .txt p{margin:16px 0 0;color:var(--soft);font-weight:300;max-width:52ch}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;list-style:none;padding:0;margin:22px 0 0}
+  .tags li{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);border:1px solid var(--rule);border-radius:999px;padding:6px 11px;background:rgba(255,255,255,.02)}
+  .plinks{display:flex;flex-wrap:wrap;gap:24px;margin:24px 0 0;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+  .plinks a{display:inline-flex;align-items:center;gap:7px;color:var(--mint);border-bottom:1px solid transparent;padding-bottom:2px;transition:border-color .25s var(--ease),color .25s var(--ease)}
+  .plinks a:hover{border-color:var(--mint);color:var(--mint-deep)}
+  .plinks a svg{width:11px;height:11px}
+  .builds{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px;max-width:52ch}
+  .builds li{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:baseline;font-size:.95rem;color:var(--soft);font-weight:300}
+  .builds .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--lav)}
+  .builds .k.mint{color:var(--mint)}
 
   /* about */
-  .about{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start}
-  .about p{color:var(--soft);margin:0 0 16px;font-size:1.02rem}
-  .about .card{border-left:2px solid var(--rose);padding-left:26px}
-  .skl{display:grid;gap:13px;margin:0 0 22px}
-  .skrow{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:center}
-  .skrow .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--soft)}
-  .skrow .v{display:flex;flex-wrap:wrap;gap:6px}
-  .skrow .v span{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:var(--blush);border-radius:999px;padding:6px 11px}
-  .now{font-size:.95rem;color:var(--soft);margin:0 0 14px}
-  .now b{color:var(--rose-ink);font-weight:500}
-  .gh{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+  .about{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:start}
+  .about p{color:var(--soft);font-weight:300;max-width:52ch}
+  .about p + p{margin-top:18px}
+  .about strong{color:var(--ink);font-weight:500}
+  .skills{display:grid;gap:16px;padding-left:26px;border-left:1px solid var(--rule)}
+  .srow{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:baseline}
+  .srow .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .srow .v{display:flex;flex-wrap:wrap;gap:7px}
+  .srow .v span{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--ink);background:rgba(111,233,198,.07);border:1px solid rgba(111,233,198,.18);border-radius:999px;padding:5px 11px}
+  .srow.lav .v span{background:rgba(184,166,247,.07);border-color:rgba(184,166,247,.2)}
+  .learning{margin:26px 0 0;font-size:.95rem;color:var(--dim);font-weight:300}
+  .learning b{color:var(--lav-soft);font-weight:500}
+
+  /* achievements */
+  .ach{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .card{position:relative;padding:30px 30px 28px;border:1px solid var(--rule);border-radius:14px;background:linear-gradient(160deg,rgba(111,233,198,.05),rgba(255,255,255,.015));overflow:hidden;transition:transform .4s var(--ease),border-color .4s var(--ease)}
+  .card:hover{transform:translateY(-3px);border-color:rgba(111,233,198,.3)}
+  .card.lav{background:linear-gradient(160deg,rgba(184,166,247,.06),rgba(255,255,255,.015))}
+  .card.lav:hover{border-color:rgba(184,166,247,.34)}
+  .card .figure{font-family:var(--serif);font-size:2.4rem;line-height:1;color:var(--mint)}
+  .card.lav .figure{color:var(--lav-soft)}
+  .card h3{font-family:var(--sans);font-size:1rem;font-weight:500;margin:14px 0 0;letter-spacing:.01em}
+  .card p{margin:8px 0 0;color:var(--soft);font-size:.93rem;font-weight:300;max-width:34ch}
 
   /* contact */
-  .contact{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
-  .contact h2{margin-bottom:16px}
-  .contact .note{color:var(--soft);margin:0}
-  .links-grid{display:grid;gap:2px}
-  .links-grid a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid var(--rule);color:var(--ink)}
-  .links-grid a:hover{text-decoration:none;color:var(--rose-ink)}
-  .links-grid a span:first-child{font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--soft)}
-  .links-grid a span:last-child{font-size:1rem}
-  .links-grid a:hover span:last-child{text-decoration:underline;text-underline-offset:.2em}
+  .contact{padding:104px 0 96px;border-top:1px solid var(--rule)}
+  .contact .inner{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:end}
+  .contact h2{font-size:clamp(2.2rem,4.4vw,3.5rem);line-height:1.06;max-width:16ch}
+  .contact h2 em{font-style:italic;color:var(--mint)}
+  .contact p{margin:20px 0 0;color:var(--soft);font-weight:300;max-width:42ch}
+  .clinks{display:flex;flex-wrap:wrap;gap:12px}
+  .clinks a{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);border:1px solid var(--rule-2);border-radius:999px;padding:13px 20px;transition:border-color .28s var(--ease),color .28s var(--ease),transform .28s var(--ease)}
+  .clinks a:hover{border-color:var(--mint);color:var(--mint);transform:translateY(-2px)}
+  .clinks svg{width:14px;height:14px}
 
-  footer{border-top:1px solid var(--rule);margin-top:40px;padding:34px 0 54px;display:flex;justify-content:space-between;gap:20px;font-size:.86rem;color:var(--soft)}
-  footer nav{display:flex;gap:22px}
+  footer{border-top:1px solid var(--rule);padding:34px 0}
+  footer .inner{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
   footer a{color:var(--soft)}
-  footer a:hover{color:var(--rose-ink)}
+  footer a:hover{color:var(--mint)}
 
-  /* details dialog */
-  dialog{width:min(760px,calc(100vw - 36px));border:1px solid var(--rule);border-radius:16px;background:var(--cream-2);color:var(--ink);padding:0;box-shadow:0 40px 90px rgba(0,0,0,.55)}
-  dialog::backdrop{background:rgba(6,12,20,.72);backdrop-filter:blur(3px)}
-  .dlg-head{position:relative;overflow:hidden;max-height:300px;background:#0a1420}
-  .dlg-head img{width:100%;height:100%;object-fit:cover;object-position:top center}
-  .dlg-head.contain{height:300px;background:#0b1624}
-  .dlg-head.contain img{object-fit:contain;object-position:center center}
-  .dlg-body{padding:30px 34px 34px}
-  .dlg-body h3{font-family:var(--serif);font-weight:400;font-size:1.7rem;margin:0 0 6px;color:var(--plum)}
-  .dlg-body .kind{margin-bottom:16px}
-  .dlg-body p{color:var(--soft);margin:0 0 14px}
-  .dlg-body ul{margin:0 0 20px;padding-left:18px;color:var(--soft)}
-  .dlg-body li{margin-bottom:6px}
-  .dlg-close{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:1px solid var(--rule);background:rgba(12,24,38,.85);color:var(--ink);cursor:pointer;font-size:16px;line-height:1}
-  .dlg-close:hover{border-color:var(--rose);color:var(--rose-ink)}
-  .dlg-links{display:flex;gap:20px;flex-wrap:wrap}
-  .dlg-links a{border-bottom:1px solid var(--rule);padding-bottom:2px}
-  .dlg-links a:hover{text-decoration:none;border-color:var(--rose)}
+  /* reveal */
+  .rv{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+  .rv.in{opacity:1;transform:none}
+  .rv.d1{transition-delay:.08s}
+  .rv.d2{transition-delay:.16s}
+  .rv.d3{transition-delay:.24s}
 
-  /* motion */
-  .js .rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
-  .js .rv.in{opacity:1;transform:none}
-  .progress{position:fixed;top:0;left:0;height:2px;background:var(--rose);z-index:80;width:0}
-
-  @media (max-width:980px){
-    .hero .grid,.about,.contact{grid-template-columns:1fr;gap:38px}
-    .shead{grid-template-columns:1fr;gap:14px}
-    .row{grid-template-columns:1fr}
-    .row .shot{min-height:0;aspect-ratio:16/10}
-    .portrait{max-width:420px}
+  @media (max-width:1000px){
+    .hero .inner{grid-template-columns:1fr;gap:26px}
+    .hero .art{max-width:460px;margin:0 auto}
+    .hero{padding:88px 0 72px}
+    .proj{grid-template-columns:1fr;gap:26px;padding:42px 0}
+    .proj.rev .shot{order:0}
+    .about{grid-template-columns:1fr;gap:36px}
+    .skills{padding-left:0;border-left:0;border-top:1px solid var(--rule);padding-top:26px}
+    .contact .inner{grid-template-columns:1fr;gap:30px;align-items:start}
+    .ach{grid-template-columns:1fr}
   }
-  @media (max-width:640px){
-    body{font-size:16px}
-    .wrap{padding:0 20px}
-    .nav nav{display:none}
-    .hero{padding:44px 0 24px}
-    section{padding:52px 0}
-    .row .body{padding:24px 22px 26px}
-    .links-grid a span:last-child{font-size:.92rem;text-align:right}
-    footer{flex-direction:column;gap:12px}
+  @media (max-width:760px){
+    .wrap{padding:0 22px}
+    .nav nav{position:absolute;top:74px;left:0;right:0;flex-direction:column;gap:0;background:rgba(8,15,28,.97);border-bottom:1px solid var(--rule);padding:8px 22px 18px;display:none}
+    .nav nav.open{display:flex}
+    .nav nav a{padding:14px 0;border-bottom:1px solid var(--rule);font-size:12px}
+    .nav nav a:last-child{border-bottom:0}
+    .burger{display:block}
+    .nav .cv{display:none}
+    .hero{padding:56px 0 64px}
+    .hero .art{max-width:300px}
+    .hero h1{font-size:clamp(2.5rem,9vw,3.2rem)}
+    .sec{padding:68px 0}
+    .sec-head{flex-direction:column;align-items:flex-start;gap:10px;margin-bottom:36px}
+    .builds li{grid-template-columns:1fr;gap:2px}
+    .srow{grid-template-columns:1fr;gap:6px}
+    .contact{padding:72px 0 64px}
   }
   @media (prefers-reduced-motion:reduce){
-    .js .rv{opacity:1;transform:none;transition:none}
-    .row,.row .shot img{transition:none}
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .rv{opacity:1;transform:none}
   }
 </style>
 </head>
 <body>
-<div class="progress" aria-hidden="true"></div>
-
 <header class="nav">
   <div class="wrap inner">
-    <div class="mark">Febronia<span>.</span></div>
-    <nav>
+    <a class="brand" href="#top"><i></i>Febronia Marco</a>
+    <nav id="menu" aria-label="Sections">
       <a href="#work">Work</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
-    <a class="say" href="cv.pdf" download>Download CV</a>
+    <a class="cv" href="cv.pdf" download>Download CV</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </header>
 
-<main>
+<main id="top">
 
   <section class="hero">
-    <div class="wrap grid">
+    <div class="wrap inner">
       <div>
-        <span class="eyebrow"><i></i>AI student</span>
-        <h1>Febronia Marco<em>robotics, machine learning, software</em></h1>
-        <p class="lede">Second-year artificial intelligence student at Kafrelsheikh University.</p>
-        <div class="actions">
-          <a class="btn solid" href="#work">View projects</a>
-          <a class="btn ghost" href="#contact">Contact me</a>
+        <span class="tag rv">Febronia Marco</span>
+        <h1 class="rv d1">Building <em>intelligent things</em>, one project at a time.</h1>
+        <p class="sub rv d2">AI Student · Robotics · Machine Learning · Software</p>
+        <p class="lead rv d2">Second-year Artificial Intelligence student at Kafrelsheikh University, exploring the intersection of intelligent systems, robotics, and software development.</p>
+        <div class="acts rv d3">
+          <a class="btn primary" href="#work">Explore Projects
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v12M3 9l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
           <a class="btn ghost" href="cv.pdf" download>Download CV</a>
         </div>
       </div>
-      <div class="portrait">
-        <div class="arch"><img src="img/portrait.jpg" alt="Febronia Marco" width="1140" height="1600"></div>
-        <span class="pill one">Top 16 · PLAZA V2</span>
-        <span class="pill two">IEEE robotics</span>
+
+      <div class="art rv d2" aria-hidden="true">
+        <svg viewBox="50 30 500 500" role="presentation">
+          <defs>
+            <linearGradient id="ln" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#6fe9c6" stop-opacity=".85"/>
+              <stop offset="1" stop-color="#b8a6f7" stop-opacity=".55"/>
+            </linearGradient>
+            <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#6fe9c6" stop-opacity=".22"/>
+              <stop offset="1" stop-color="#6fe9c6" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <circle cx="300" cy="280" r="250" fill="url(#glow)"/>
+
+          <!-- orbit rings -->
+          <circle cx="300" cy="280" r="196" fill="none" stroke="#9db0c6" stroke-opacity=".12"/>
+          <circle cx="300" cy="280" r="128" fill="none" stroke="#9db0c6" stroke-opacity=".1"/>
+
+          <!-- connections -->
+          <g fill="none" stroke="url(#ln)" stroke-width="1.3">
+            <path class="flow" d="M300 280 C 240 232 196 196 148 168"/>
+            <path class="flow" d="M300 280 C 366 246 410 214 470 186"/>
+            <path class="flow" d="M300 280 C 246 330 214 372 176 424"/>
+            <path class="flow" d="M300 280 C 360 330 404 364 452 404"/>
+            <path class="flow" d="M300 280 C 300 220 300 170 300 108"/>
+            <path class="flow" d="M300 280 C 300 344 300 392 300 452"/>
+            <path d="M148 168 C 210 128 250 112 300 108" stroke-opacity=".35"/>
+            <path d="M470 186 C 430 132 372 110 300 108" stroke-opacity=".35"/>
+            <path d="M176 424 C 218 456 258 462 300 452" stroke-opacity=".3"/>
+            <path d="M452 404 C 414 444 358 458 300 452" stroke-opacity=".3"/>
+          </g>
+
+          <!-- chip -->
+          <g transform="translate(300 280)">
+            <rect x="-46" y="-46" width="92" height="92" rx="14" fill="#0c1a2a" stroke="#6fe9c6" stroke-opacity=".55"/>
+            <rect x="-28" y="-28" width="56" height="56" rx="8" fill="none" stroke="#6fe9c6" stroke-opacity=".28"/>
+            <path d="M-16 0h32M0 -16v32" stroke="#6fe9c6" stroke-opacity=".5"/>
+            <g stroke="#b8a6f7" stroke-opacity=".7" stroke-width="2" stroke-linecap="round">
+              <path d="M-58 -24h-10M-58 0h-10M-58 24h-10M58 -24h10M58 0h10M58 24h10"/>
+              <path d="M-24 -58v-10M0 -58v-10M24 -58v-10M-24 58v10M0 58v10M24 58v10"/>
+            </g>
+          </g>
+
+          <!-- nodes -->
+          <g>
+            <circle class="node-pulse" cx="148" cy="168" r="4" fill="#6fe9c6"/>
+            <circle class="node-pulse d2" cx="470" cy="186" r="4" fill="#b8a6f7"/>
+            <circle class="node-pulse d3" cx="176" cy="424" r="4" fill="#6fe9c6"/>
+            <circle class="node-pulse" cx="452" cy="404" r="4" fill="#b8a6f7"/>
+            <circle class="node-pulse d2" cx="300" cy="108" r="4" fill="#6fe9c6"/>
+            <circle class="node-pulse d3" cx="300" cy="452" r="4" fill="#b8a6f7"/>
+          </g>
+
+          <g fill="none" stroke="#9db0c6" stroke-opacity=".22">
+            <rect x="136" y="156" width="24" height="24" rx="5"/>
+            <rect x="458" y="174" width="24" height="24" rx="5"/>
+            <rect x="164" y="412" width="24" height="24" rx="5"/>
+            <rect x="440" y="392" width="24" height="24" rx="5"/>
+            <rect x="288" y="96" width="24" height="24" rx="5"/>
+            <rect x="288" y="440" width="24" height="24" rx="5"/>
+          </g>
+        </svg>
       </div>
     </div>
   </section>
 
-  <section id="work">
+  <section class="sec" id="work">
     <div class="wrap">
-      <span class="label">Selected work</span>
-      <div class="shead">
-        <h2>Five projects, in detail.</h2>
-        <p>Robotics, machine learning and the tools I use myself. Open any one for the detail.</p>
+      <div class="sec-head">
+        <h2 class="rv">Selected <em>work</em></h2>
+        <span class="meta rv d1">Six projects</span>
       </div>
 
-      <div class="rows">
-
-        <article class="row rv" id="p-network">
-          <div class="shot wide"><img src="img/network.svg" alt="Drawing of the network attack detection app: a table of network flows marked normal or attack, and the pipeline from an uploaded CSV to a verdict"></div>
-          <div class="body">
-            <span class="kind">ML course project · team</span>
-            <h3>Network attack detection</h3>
-            <p>An app that reads a file of network flows and marks each one normal or an attack.</p>
-            <div class="chips"><span>Python</span><span>scikit-learn</span><span>Streamlit</span><span>CIC-IDS2017</span></div>
-            <div class="links">
-              <button data-open="network">Details</button>
-              <a href="https://github.com/Febronia404/machine-learning" target="_blank" rel="noopener">Code</a>
-            </div>
+      <article class="proj rv">
+        <div class="shot contain"><img src="img/wifi-panel.jpg" alt="Wi-Fi sensing dashboard showing a person present, motion and static shift readouts, and an event log"><span class="cap">Real screenshot</span></div>
+        <div class="txt">
+          <span class="idx">01</span>
+          <h3>Wi-Fi CSI Human Sensing</h3>
+          <p>Two ESP32 boards talk over ESP-NOW. The receiving board reads the channel state information from every packet, and a Random Forest sorts the room into empty, someone standing, someone moving.</p>
+          <ul class="tags"><li>ESP32</li><li>ESP-NOW</li><li>Python</li><li>Random Forest</li></ul>
+          <div class="plinks">
+            <a href="https://github.com/Febronia404/wifi-object-sensing" target="_blank" rel="noopener">Code
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
           </div>
-        </article>
+        </div>
+      </article>
 
-        <article class="row rv" id="p-microbus">
-          <div class="shot"><img src="img/microbus.png" alt="Sun-side microbus result screen"></div>
-          <div class="body">
-            <span class="kind">Web page · solo</span>
-            <h3>Sun-side microbus</h3>
-            <p>Which side of the microbus is out of the sun.</p>
-            <div class="chips"><span>JavaScript</span><span>OpenStreetMap</span><span>NOAA sun position</span></div>
-            <div class="links">
-              <button data-open="microbus">Details</button>
-              <a href="https://wain-elshams.pages.dev/" target="_blank" rel="noopener">Live</a>
-              <a href="https://github.com/Febronia404/sun-side-microbus" target="_blank" rel="noopener">Code</a>
-            </div>
+      <article class="proj rev rv">
+        <div class="shot contain"><img src="img/network.svg" alt="Drawing of a network flow table marked normal or attack, and the four steps from an uploaded CSV to a verdict"><span class="cap">Illustration, no screenshot</span></div>
+        <div class="txt">
+          <span class="idx">02</span>
+          <h3>Network Attack Detection <span class="badge">Team project</span></h3>
+          <p>A machine learning course project with teammates: CIC-IDS2017 traffic, three models trained and compared, and a Streamlit app in front of the best one. I set up the repository and the app.</p>
+          <ul class="tags"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>Streamlit</li></ul>
+          <div class="plinks">
+            <a href="https://github.com/Febronia404/machine-learning" target="_blank" rel="noopener">Code
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
           </div>
-        </article>
+        </div>
+      </article>
 
-        <article class="row rv" id="p-weather">
-          <div class="shot phone"><img src="img/weather-app.png" alt="Weather app showing current conditions and the five-day forecast"></div>
-          <div class="body">
-            <span class="kind">Desktop app · solo</span>
-            <h3>Weather app</h3>
-            <p>A Windows weather app in C++ and Qt, built around an abstract service interface.</p>
-            <div class="chips"><span>C++17</span><span>Qt 6</span><span>OOP</span><span>Open-Meteo</span></div>
-            <div class="links">
-              <button data-open="weather">Details</button>
-              <a href="https://github.com/Febronia404/weather-app" target="_blank" rel="noopener">Code</a>
-            </div>
+      <article class="proj rv">
+        <div class="shot phone"><img src="img/weather-app.png" alt="Weather desktop app showing current conditions and a five-day forecast"><span class="cap">Real screenshot</span></div>
+        <div class="txt">
+          <span class="idx">03</span>
+          <h3>Weather Desktop App</h3>
+          <p>A Windows weather app in C++17 and Qt 6, built around an abstract service class so the real Open-Meteo service and a mock one are interchangeable.</p>
+          <ul class="tags"><li>C++17</li><li>Qt 6</li><li>OOP</li><li>Open-Meteo</li></ul>
+          <div class="plinks">
+            <a href="https://github.com/Febronia404/weather-app" target="_blank" rel="noopener">Code
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
           </div>
-        </article>
+        </div>
+      </article>
 
-        <article class="row rv" id="p-wifi">
-          <div class="shot wide"><img src="img/wifi-panel.jpg" alt="Wi-Fi sensing dashboard showing a person present"></div>
-          <div class="body">
-            <span class="kind">Hardware and a model · solo</span>
-            <h3>Wi-Fi CSI sensing</h3>
-            <p>Tells an empty room from a person standing still or moving, using the Wi-Fi between two boards.</p>
-            <div class="chips"><span>ESP32</span><span>ESP-NOW</span><span>Python</span><span>Random Forest</span></div>
-            <div class="links">
-              <button data-open="wifi">Details</button>
-              <a href="https://github.com/Febronia404/wifi-object-sensing" target="_blank" rel="noopener">Code</a>
-            </div>
+      <article class="proj rev rv">
+        <div class="shot"><img src="img/microbus.png" alt="Sun-side microbus page showing a route map and the shaded side of the vehicle"><span class="cap">Real screenshot</span></div>
+        <div class="txt">
+          <span class="idx">04</span>
+          <h3>Sun-side Microbus</h3>
+          <p>Answers one question: on this trip, which side of the microbus is out of the sun. OpenStreetMap supplies the road, NOAA the sun, and the two are compared turn by turn.</p>
+          <ul class="tags"><li>JavaScript</li><li>OpenStreetMap</li><li>NOAA solar</li></ul>
+          <div class="plinks">
+            <a href="https://wain-elshams.pages.dev/" target="_blank" rel="noopener">Live
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="https://github.com/Febronia404/sun-side-microbus" target="_blank" rel="noopener">Code
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
           </div>
-        </article>
+        </div>
+      </article>
 
-        <article class="row rv" id="p-robotics">
-          <div class="shot"><img src="img/robotics.svg" alt="Drawing of a robot car with an arm, a line-follower track and a maze"></div>
-          <div class="body">
-            <span class="kind">Robotics · competition and coursework</span>
-            <h3>Robot car with an arm</h3>
-            <p>A four-wheel car with a servo arm, built with team AURA for the PLAZA V2 competition.</p>
-            <div class="chips"><span>Microcontrollers</span><span>Motors</span><span>Servos</span><span>Digital logic</span></div>
-            <div class="links">
-              <button data-open="robotics">Details</button>
-            </div>
+      <article class="proj rv">
+        <div class="shot phone"><img src="img/ron-home.png" alt="RON home screen with its task, exams, subjects and expenses tiles"><span class="cap">Real screenshot</span></div>
+        <div class="txt">
+          <span class="idx">05</span>
+          <h3>RON</h3>
+          <p>An offline productivity app for tasks, exams and expenses. It installs to the phone's home screen and keeps everything on the device.</p>
+          <ul class="tags"><li>JavaScript</li><li>Service worker</li><li>localStorage</li></ul>
+          <div class="plinks">
+            <a href="https://febronia404.github.io/ron-app/" target="_blank" rel="noopener">Live
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="https://github.com/Febronia404/ron-app" target="_blank" rel="noopener">Code
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
           </div>
-        </article>
+        </div>
+      </article>
 
-      </div>
+      <article class="proj rev rv">
+        <div class="shot contain"><img src="img/robotics.svg" alt="Drawing of a robot car with an arm, a line-follower track and a maze grid"><span class="cap">Illustration, no screenshots</span></div>
+        <div class="txt">
+          <span class="idx">06</span>
+          <h3>Robotics Builds <span class="badge">Competition + coursework</span></h3>
+          <p>Hardware I built and programmed, with the competition work kept apart from the coursework.</p>
+          <ul class="builds">
+            <li><span class="k mint">Competition</span><span>Robot car with a robotic arm: four wheels on DC motors, a servo arm, one board running both. PLAZA V2 with team AURA, top 16.</span></li>
+            <li><span class="k">Coursework</span><span>Line follower: two light sensors underneath, each turn decided as it reaches it.</span></li>
+            <li><span class="k">Coursework</span><span>Maze robot: reads the wall ahead and turns before the next corridor.</span></li>
+            <li><span class="k">Coursework</span><span>Digital logic: truth table, gates to match it, then simplification to fewer of them.</span></li>
+          </ul>
+          <p style="margin-top:18px;font-size:.9rem;color:var(--dim)">No public code for these builds.</p>
+        </div>
+      </article>
     </div>
   </section>
 
-  <section id="about">
+  <section class="sec" id="about">
     <div class="wrap">
-      <span class="label">About</span>
+      <div class="sec-head">
+        <h2 class="rv">About and <em>skills</em></h2>
+        <span class="meta rv d1">Short version</span>
+      </div>
       <div class="about">
         <div class="rv">
-          <p>I am in my second year of artificial intelligence at Kafrelsheikh University. I started with robots and logic circuits, moved into machine learning, and build software when something in my day needs it.</p>
-          <p>I am on the robotics committee at IEEE Kafrelsheikh.</p>
+          <p>I am in my second year of artificial intelligence at Kafrelsheikh University. I started with robots and logic circuits, and moved toward machine learning and the software around it.</p>
+          <p>I sit on the <strong>IEEE Kafr El-Sheikh Robotics Committee</strong>, so most of what I build starts as hardware: motors, boards and sensors, then the code that drives them. What I want next is AI engineering, where a model ships inside something people actually use.</p>
         </div>
-        <div class="card rv">
-          <div class="skl">
-            <div class="skrow"><span class="k">Languages</span><span class="v"><span>Python</span><span>C++</span><span>JavaScript</span></span></div>
-            <div class="skrow"><span class="k">ML / data</span><span class="v"><span>scikit-learn</span><span>pandas</span></span></div>
-            <div class="skrow"><span class="k">Tools</span><span class="v"><span>Qt</span><span>Git</span></span></div>
-            <div class="skrow"><span class="k">Hardware</span><span class="v"><span>Arduino</span><span>ESP32</span></span></div>
-          </div>
-          <p class="now"><b>Currently learning</b> OOP in C++ with a Qt project, and competitive programming with ICPC Kafrelsheikh.</p>
-          <p class="gh"><a href="https://github.com/Febronia404" target="_blank" rel="noopener"><span id="gh-count">GitHub</span></a></p>
+        <div class="skills rv d1">
+          <div class="srow"><span class="k">Languages</span><span class="v"><span>Python</span><span>C++</span><span>JavaScript</span></span></div>
+          <div class="srow lav"><span class="k">Data and ML</span><span class="v"><span>NumPy</span><span>pandas</span><span>scikit-learn</span></span></div>
+          <div class="srow"><span class="k">Tools</span><span class="v"><span>Qt</span><span>Git</span><span>GitHub</span></span></div>
+          <div class="srow lav"><span class="k">Hardware</span><span class="v"><span>Arduino</span><span>ESP32</span></span></div>
+          <p class="learning"><b>Currently learning</b> OOP in C++ through the Qt weather app, and competitive programming with ICPC Kafrelsheikh.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="contact">
+  <section class="sec" id="achievements">
     <div class="wrap">
-      <span class="label">Contact</span>
-      <div class="contact">
-        <div>
-          <h2>Write to me.</h2>
-          <p class="note">English or Arabic, whichever you prefer.</p>
+      <div class="sec-head">
+        <h2 class="rv">A few <em>highlights</em></h2>
+        <span class="meta rv d1">Two highlights</span>
+      </div>
+      <div class="ach">
+        <div class="card rv">
+          <div class="figure">Top 16</div>
+          <h3>PLAZA V2 robotics competition</h3>
+          <p>Placed in the top 16 with team AURA, May 2026.</p>
         </div>
-        <div class="links-grid">
-          <a href="mailto:febroniamarco83@gmail.com"><span>Email</span><span>febroniamarco83@gmail.com</span></a>
-          <a href="https://github.com/Febronia404" target="_blank" rel="noopener"><span>GitHub</span><span>Febronia404</span></a>
-          <a href="https://www.linkedin.com/in/febronia-marco-688961381" target="_blank" rel="noopener"><span>LinkedIn</span><span>febronia-marco-688961381</span></a>
+        <div class="card lav rv d1">
+          <div class="figure">IEEE</div>
+          <h3>Kafr El-Sheikh Robotics Committee</h3>
+          <p>Committee member alongside my coursework.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <footer class="wrap">
-    <span>© 2026 Febronia Marco</span>
-    <nav>
-      <a href="https://github.com/Febronia404" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://www.linkedin.com/in/febronia-marco-688961381" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="mailto:febroniamarco83@gmail.com">Email</a>
-    </nav>
-  </footer>
-
+  <section class="contact" id="contact">
+    <div class="wrap inner">
+      <div class="rv">
+        <h2>Have an idea? <em>Let's build it.</em></h2>
+        <p>Email reaches me best. Projects, a team, or a question about any of the work above.</p>
+      </div>
+      <div class="clinks rv d1">
+        <a href="https://github.com/Febronia404" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.49-2.7-1.07-2.7-1.07-.36-.93-.89-1.18-.89-1.18-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.23 1.88.88 2.34.67.07-.52.28-.88.51-1.08-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>
+          GitHub
+        </a>
+        <a href="https://www.linkedin.com/in/febronia-marco-688961381" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3.6 2A1.6 1.6 0 1 0 3.6 5.2 1.6 1.6 0 0 0 3.6 2ZM2.2 6.4h2.8V14H2.2V6.4Zm4.6 0h2.7v1c.4-.7 1.3-1.2 2.4-1.2 2 0 2.9 1.2 2.9 3.4V14h-2.8v-3.9c0-1-.3-1.6-1.2-1.6-.8 0-1.3.6-1.3 1.6V14H6.8V6.4Z"/></svg>
+          LinkedIn
+        </a>
+        <a href="mailto:febroniamarco83@gmail.com">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="1.6" y="3.2" width="12.8" height="9.6" rx="1.6" stroke="currentColor" stroke-width="1.4"/><path d="M2.4 4.4 8 8.6l5.6-4.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          Email
+        </a>
+      </div>
+    </div>
+  </section>
 </main>
 
-<dialog id="dlg">
-  <div class="dlg-head"><img id="d-img" src="" alt=""></div>
-  <div class="dlg-body">
-    <button class="dlg-close" id="d-close" aria-label="Close">✕</button>
-    <span class="kind" id="d-kind"></span>
-    <h3 id="d-title"></h3>
-    <p id="d-lead"></p>
-    <ul id="d-list"></ul>
-    <div class="dlg-links" id="d-links"></div>
+<footer>
+  <div class="wrap inner">
+    <span>© 2026 Febronia Marco</span>
+    <a href="#top">Back to top</a>
   </div>
-</dialog>
+</footer>
 
 <script>
-  const P = {
-    network: {
-      kind: 'ML course project · team',
-      title: 'Network attack detection',
-      img: 'img/network.svg',
-      lead: 'Normal or attack, from the numbers on each network flow, with the addresses and times taken out.',
-      list: [
-        'A Machine Learning course project with teammates. My part was the repository and the app; the three models and the training notebook were their work, and I say that plainly.',
-        'Three models were trained and compared on CIC-IDS2017, the labelled traffic dataset from the Canadian Institute for Cybersecurity.',
-        'The Streamlit app loads the saved pipeline and classifies an uploaded CSV of flows, or a built-in sample of rows.',
-        'The saved pipeline already holds the scaling step, so the app only fixes the column names, keeps the features in the same order and drops rows with missing or infinite values.',
-        'It runs locally with one command, streamlit run app.py.'
-      ],
-      links: [['Code','https://github.com/Febronia404/machine-learning']]
-    },
-    microbus: {
-      kind: 'Web page · solo',
-      title: 'Sun-side microbus',
-      img: 'img/microbus.png',
-      lead: 'Answers one question: on this trip, which side of the microbus is out of the sun.',
-      list: [
-        'You enter where you are and where you are going, plus the date and time.',
-        'The real road route comes from OpenStreetMap, and the sun position from the NOAA equations.',
-        'The road direction is compared with the sun segment by segment, so the answer follows the turns.',
-        'It shows the side, the row, the sun angle, and what changes if you travel two hours later.'
-      ],
-      links: [['Live page','https://wain-elshams.pages.dev/'],['Code','https://github.com/Febronia404/sun-side-microbus']]
-    },
-    weather: {
-      kind: 'Desktop app · solo',
-      title: 'Weather app',
-      img: 'img/weather-app.png',
-      lead: 'A Windows weather app in C++17 and Qt 6, written as an OOP course project and pointed at a real API.',
-      list: [
-        'WeatherService is an abstract class with pure virtual operations; OpenMeteoService and MockWeatherService implement it two different ways.',
-        'The interface only ever talks to WeatherService, so the real and mock versions are interchangeable.',
-        'Data lives in separate classes with private members and getters: Location, CurrentWeather, ForecastDay, HourlyWeather.',
-        'WeatherException carries an error type, so "city not found" and "network down" are handled differently.',
-        'All network calls are asynchronous through Open-Meteo, with a loading state and a test program for search, error and unit cases.'
-      ],
-      links: [['Code','https://github.com/Febronia404/weather-app']]
-    },
-    wifi: {
-      kind: 'Hardware and a model · solo',
-      title: 'Wi-Fi CSI sensing',
-      img: 'img/wifi-panel.jpg',
-      lead: 'Two ESP32 boards and the Wi-Fi between them, with no camera and no router.',
-      list: [
-        'One board broadcasts ESP-NOW packets 50 times a second; the other reads the channel state information from each packet.',
-        'Six features per one-second window feed a Random Forest of 200 trees, with a majority vote over the last three predictions.',
-        'Every new place is calibrated from the first eleven seconds of an empty room, so the model is not tied to one room.',
-        'Accuracy on places it had not seen: 95.8% and 87.4%. On the same places with a time split: 98.5%.',
-        'A small proof of concept: two places and limited recordings, so the unseen-place numbers matter more.'
-      ],
-      links: [['Code','https://github.com/Febronia404/wifi-object-sensing']]
-    },
-    robotics: {
-      kind: 'Robotics · competition and coursework',
-      title: 'Robot car with an arm',
-      img: 'img/robotics.svg',
-      lead: 'Four wheels driven by DC motors, an arm moved by servos, one board coordinating both. Entered in the PLAZA V2 competition with team AURA and placed in the top 16, May 2026.',
-      list: [
-        'Line follower: two light sensors underneath, and the car decides each turn as it reaches it. No camera and no stored route.',
-        'Maze robot: detects the wall ahead and turns the right amount before the next corridor.',
-        'Digital logic: truth table, gates that match it, then simplification until the circuit uses fewer of them.'
-      ],
-      links: []
-    }
-  };
-
-  const dlg = document.getElementById('dlg');
-  const set = (id, v) => document.getElementById(id).textContent = v;
-
-  document.querySelectorAll('[data-open]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const p = P[btn.dataset.open];
-      if (!p) return;
-      const head = document.querySelector('.dlg-head');
-      const im = document.getElementById('d-img');
-      im.classList.remove('loaded');
-      head.classList.remove('contain');
-      im.onload = () => {
-        head.classList.toggle('contain', im.naturalWidth / im.naturalHeight > 1.4);
-        im.classList.add('loaded');
-      };
-      im.src = p.img;
-      im.alt = p.title;
-      set('d-kind', p.kind);
-      set('d-title', p.title);
-      set('d-lead', p.lead);
-      const ul = document.getElementById('d-list');
-      ul.innerHTML = '';
-      p.list.forEach(t => { const li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
-      const links = document.getElementById('d-links');
-      links.innerHTML = '';
-      p.links.forEach(([label, href]) => {
-        const a = document.createElement('a');
-        a.textContent = label; a.href = href; a.target = '_blank'; a.rel = 'noopener';
-        links.appendChild(a);
-      });
-      dlg.showModal();
-    });
+  // mobile menu
+  const burger = document.getElementById('burger');
+  const menu = document.getElementById('menu');
+  burger.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   });
-  document.getElementById('d-close').addEventListener('click', () => dlg.close());
-  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    menu.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+  }));
 
-  // reveal
+  // reveal on entry
   const items = document.querySelectorAll('.rv');
-  if ('IntersectionObserver' in window) {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    }), { threshold: .12 });
+    }), { threshold: .14, rootMargin: '0px 0px -40px 0px' });
     items.forEach(el => io.observe(el));
   } else {
     items.forEach(el => el.classList.add('in'));
   }
 
-  // scroll progress
-  const bar = document.querySelector('.progress');
-  addEventListener('scroll', () => {
-    const h = document.documentElement;
-    const pct = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
-    bar.style.width = (pct * 100).toFixed(2) + '%';
-  }, { passive: true });
-
-  // simple GitHub count
-  fetch('https://api.github.com/users/Febronia404')
-    .then(r => r.ok ? r.json() : null)
-    .then(d => {
-      if (d && typeof d.public_repos === 'number') {
-        document.getElementById('gh-count').textContent = d.public_repos + ' public repositories on GitHub';
+  // active nav item
+  const links = [...document.querySelectorAll('#menu a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    const nav = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
       }
-    })
-    .catch(() => {});
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    secs.forEach(s => nav.observe(s));
+  }
 </script>
 </body>
 </html>
