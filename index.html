@@ -232,7 +232,7 @@
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
-    <a class="cv" href="cv.pdf" download>Download CV</a>
+    <a class="cv" href="assets/Febronia-Marco-CV.pdf" target="_blank" rel="noopener" download="Febronia-Marco-CV.pdf">Download CV</a>
     <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
       <span></span><span></span><span></span>
     </button>
@@ -252,7 +252,7 @@
           <a class="btn primary" href="#work">Explore Projects
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v12M3 9l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
-          <a class="btn ghost" href="cv.pdf" download>Download CV</a>
+          <a class="btn ghost" href="assets/Febronia-Marco-CV.pdf" target="_blank" rel="noopener" download="Febronia-Marco-CV.pdf">Download CV</a>
         </div>
       </div>
 
@@ -332,13 +332,40 @@
     <div class="wrap">
       <div class="sec-head">
         <h2 class="rv">Selected <em>work</em></h2>
-        <span class="meta rv d1">Four projects</span>
+        <span class="meta rv d1">Six projects</span>
       </div>
 
       <article class="proj rv">
-        <div class="shot contain"><img src="img/wifi-panel.jpg" alt="Wi-Fi sensing dashboard showing a person present, motion and static shift readouts, and an event log"><span class="cap">Real screenshot</span></div>
+        <div class="shot contain"><img src="img/robotics-arm.svg" alt="Drawing of a four-wheel robot car with a servo arm and gripper"><span class="cap">Illustration, no screenshot</span></div>
         <div class="txt">
           <span class="idx">01</span>
+          <h3>Robot Car with Robotic Arm <span class="badge">Competition · PLAZA V2 top 16</span></h3>
+          <p>Four wheels on DC motors, a servo arm on top, one board running both. Built for PLAZA V2 with team AURA, where it reached the top 16.</p>
+          <ul class="tags"><li>Arduino</li><li>DC motors</li><li>Servo</li><li>PLAZA V2</li></ul>
+        </div>
+      </article>
+      <article class="proj rev rv">
+        <div class="shot contain"><img src="img/line-follower.svg" alt="Drawing of a line follower robot on a curved track with two sensors underneath"><span class="cap">Illustration, no screenshot</span></div>
+        <div class="txt">
+          <span class="idx">02</span>
+          <h3>Line Follower Robot <span class="badge">Coursework</span></h3>
+          <p>Two light sensors underneath, each turn decided as the car reaches it. The first build where the code had to keep up with the hardware.</p>
+          <ul class="tags"><li>Light sensors</li><li>Motor driver</li><li>Control loop</li></ul>
+        </div>
+      </article>
+      <article class="proj rv">
+        <div class="shot contain"><img src="img/maze-robot.svg" alt="Drawing of a small robot inside a maze of walls turning a corner"><span class="cap">Illustration, no screenshot</span></div>
+        <div class="txt">
+          <span class="idx">03</span>
+          <h3>Maze Robot <span class="badge">Coursework</span></h3>
+          <p>Reads the wall ahead and turns before the next corridor, so it can find a way through a maze it has not seen before.</p>
+          <ul class="tags"><li>Distance sensor</li><li>Motor driver</li><li>Logic</li></ul>
+        </div>
+      </article>
+      <article class="proj rev rv">
+        <div class="shot contain"><img src="img/wifi-panel.jpg" alt="Wi-Fi sensing dashboard showing a person present, motion and static shift readouts, and an event log"><span class="cap">Real screenshot</span></div>
+        <div class="txt">
+          <span class="idx">04</span>
           <h3>Wi-Fi CSI Human Sensing</h3>
           <p>Two ESP32 boards talk over ESP-NOW. The receiving board reads the channel state information from every packet, and a Random Forest sorts the room into empty, someone standing, someone moving.</p>
           <ul class="tags"><li>ESP32</li><li>ESP-NOW</li><li>Python</li><li>Random Forest</li></ul>
@@ -349,10 +376,10 @@
           </div>
         </div>
       </article>
-      <article class="proj rev rv">
+      <article class="proj rv">
         <div class="shot contain"><img src="img/network.svg" alt="Drawing of a network flow table marked normal or attack, and the four steps from an uploaded CSV to a verdict"><span class="cap">Illustration, no screenshot</span></div>
         <div class="txt">
-          <span class="idx">02</span>
+          <span class="idx">05</span>
           <h3>Network Attack Detection <span class="badge">Team project</span></h3>
           <p>A machine learning course project with teammates: CIC-IDS2017 traffic, three models trained and compared, and a Streamlit app in front of the best one. I set up the repository and the app.</p>
           <ul class="tags"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>Streamlit</li></ul>
@@ -363,10 +390,10 @@
           </div>
         </div>
       </article>
-      <article class="proj rv">
-        <div class="shot phone"><img src="img/weather-app.png" alt="Weather desktop app showing current conditions and a five-day forecast"><span class="cap">Real screenshot</span></div>
+      <article class="proj rev rv">
+        <div class="shot contain"><img src="img/weather-app.png" alt="Weather desktop app showing current conditions and a five-day forecast"><span class="cap">Real screenshot</span></div>
         <div class="txt">
-          <span class="idx">03</span>
+          <span class="idx">06</span>
           <h3>Weather Desktop App</h3>
           <p>A Windows weather app in C++17 and Qt 6, built around an abstract service class so the real Open-Meteo service and a mock one are interchangeable.</p>
           <ul class="tags"><li>C++17</li><li>Qt 6</li><li>OOP</li><li>Open-Meteo</li></ul>
@@ -375,21 +402,6 @@
               <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
           </div>
-        </div>
-      </article>
-      <article class="proj rev rv">
-        <div class="shot contain"><img src="img/robotics.svg" alt="Drawing of a robot car with an arm, a line-follower track and a maze grid"><span class="cap">Illustration, no screenshots</span></div>
-        <div class="txt">
-          <span class="idx">04</span>
-          <h3>Robotics Builds <span class="badge">Competition + coursework</span></h3>
-          <p>Hardware I built and programmed, with the competition work kept apart from the coursework.</p>
-          <ul class="builds">
-            <li><span class="k mint">Competition</span><span>Robot car with a robotic arm: four wheels on DC motors, a servo arm, one board running both. PLAZA V2 with team AURA, top 16.</span></li>
-            <li><span class="k">Coursework</span><span>Line follower: two light sensors underneath, each turn decided as it reaches it.</span></li>
-            <li><span class="k">Coursework</span><span>Maze robot: reads the wall ahead and turns before the next corridor.</span></li>
-            <li><span class="k">Coursework</span><span>Digital logic: truth table, gates to match it, then simplification to fewer of them.</span></li>
-          </ul>
-          <p style="margin-top:18px;font-size:.9rem;color:var(--dim)">No public code for these builds.</p>
         </div>
       </article>
     </div>

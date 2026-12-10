@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" role="img" aria-label="Drawing of a small robot inside a maze of walls turning a corner">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#16283d"/>
+      <stop offset="1" stop-color="#0b1624"/>
+    </linearGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" fill="none" stroke="#e9a3bb" stroke-opacity="0.06"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg)"/>
+  <rect width="1200" height="700" fill="url(#grid)"/>
+
+  <g transform="translate(-371,60)">
+    <g stroke="#2c4866" stroke-width="10" fill="none" stroke-linecap="square" stroke-linejoin="miter">
+      <rect x="840" y="180" width="262" height="212"/>
+      <path d="M840 258h96v-78"/>
+      <path d="M1010 180v70h92"/>
+      <path d="M902 258v134"/>
+      <path d="M1000 300h102v92"/>
+    </g>
+    <g fill="#e9a3bb">
+      <rect x="944" y="292" width="42" height="32" rx="7"/>
+      <circle cx="952" cy="324" r="5.5"/><circle cx="978" cy="324" r="5.5"/>
+    </g>
+    <path d="M965 288 V246 H1030" stroke="#e9a3bb" stroke-width="3" stroke-dasharray="9 11" opacity="0.55" fill="none"/>
+    <text x="840" y="460" fill="#8fa3b8" font-family="ui-monospace, Menlo, monospace" font-size="15" letter-spacing="3">MAZE ROBOT · WALL AHEAD</text>
+  </g>
+</svg>
