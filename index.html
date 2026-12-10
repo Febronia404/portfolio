@@ -90,9 +90,8 @@
   .btn.ghost{border-color:var(--rule-2);color:var(--ink)}
   .btn.ghost:hover{border-color:var(--lav);color:var(--lav-soft);transform:translateY(-2px)}
   .btn svg{width:14px;height:14px}
-  .hero .visual{position:relative;display:flex;align-items:center;justify-content:flex-end;min-height:500px}
-  .hero .art{position:absolute;left:-7%;top:50%;transform:translateY(-50%);width:63%;aspect-ratio:1/1;opacity:.9}
-  .hero .arch{position:relative;z-index:2;width:min(300px,55%);margin:0;aspect-ratio:1140/1600;border-radius:999px 999px 18px 18px;overflow:hidden;border:1px solid rgba(247,166,194,.4);background:#0b1524;box-shadow:0 44px 90px -55px #000,0 0 0 9px rgba(247,166,194,.045)}
+  .hero .visual{position:relative;display:flex;align-items:center;justify-content:center;min-height:500px}
+  .hero .arch{position:relative;z-index:2;width:min(430px,100%);margin:0;aspect-ratio:1140/1600;border-radius:999px 999px 18px 18px;overflow:hidden;border:1px solid rgba(247,166,194,.4);background:#0b1524;box-shadow:0 44px 90px -55px #000,0 0 0 9px rgba(247,166,194,.045)}
   .hero .arch img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform 1.2s var(--ease)}
   .hero .arch:hover img{transform:scale(1.02)}
   .hero .art svg{width:100%;height:100%;overflow:visible}
@@ -188,8 +187,7 @@
   @media (max-width:1000px){
     .hero .inner{grid-template-columns:1fr;gap:26px}
     .hero .visual{min-height:440px;justify-content:center}
-    .hero .art{width:54%;left:2%}
-    .hero .arch{width:min(300px,48%)}
+    .hero .arch{width:min(380px,66%)}
     .hero{padding:88px 0 72px}
     .proj{grid-template-columns:1fr;gap:26px;padding:42px 0}
     .proj.rev .shot{order:0}
@@ -208,13 +206,23 @@
     .nav .cv{display:none}
     .hero{padding:56px 0 64px}
     .hero .visual{min-height:0;margin-top:8px}
-    .hero .art{width:100%;left:0;opacity:.5}
-    .hero .arch{width:min(240px,64%)}
+    .hero .arch{width:min(300px,72%)}
     .hero h1{font-size:clamp(2.5rem,9vw,3.2rem)}
     .sec{padding:68px 0}
     .sec-head{flex-direction:column;align-items:flex-start;gap:10px;margin-bottom:36px}
     .builds li{grid-template-columns:1fr;gap:2px}
     .contact{padding:72px 0 64px}
+  }
+  @media (max-height:800px) and (min-width:901px){
+    .hero{padding:40px 0 44px}
+    .hero .inner{gap:44px}
+    .hero .tag{font-size:11px;letter-spacing:.22em}
+    .hero h1{font-size:clamp(2.4rem,4.2vw,3.6rem);margin:18px 0 0;max-width:15ch}
+    .hero .sub{margin:14px 0 0;font-size:11.5px}
+    .hero .lead{margin:14px 0 0;font-size:1rem;max-width:50ch}
+    .hero .acts{margin:22px 0 0}
+    .hero .visual{min-height:420px}
+    .hero .arch{width:min(340px,74%)}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -257,70 +265,6 @@
       </div>
 
       <div class="visual rv d2">
-        <div class="art" aria-hidden="true">
-        <svg viewBox="50 30 500 500" role="presentation">
-          <defs>
-            <linearGradient id="ln" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#f7a6c2" stop-opacity=".85"/>
-              <stop offset="1" stop-color="#b8a6f7" stop-opacity=".55"/>
-            </linearGradient>
-            <radialGradient id="glow" cx="50%" cy="50%" r="50%">
-              <stop offset="0" stop-color="#f7a6c2" stop-opacity=".22"/>
-              <stop offset="1" stop-color="#f7a6c2" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-
-          <circle cx="300" cy="280" r="250" fill="url(#glow)"/>
-
-          <!-- orbit rings -->
-          <circle cx="300" cy="280" r="196" fill="none" stroke="#9db0c6" stroke-opacity=".12"/>
-          <circle cx="300" cy="280" r="128" fill="none" stroke="#9db0c6" stroke-opacity=".1"/>
-
-          <!-- connections -->
-          <g fill="none" stroke="url(#ln)" stroke-width="1.3">
-            <path class="flow" d="M300 280 C 240 232 196 196 148 168"/>
-            <path class="flow" d="M300 280 C 366 246 410 214 470 186"/>
-            <path class="flow" d="M300 280 C 246 330 214 372 176 424"/>
-            <path class="flow" d="M300 280 C 360 330 404 364 452 404"/>
-            <path class="flow" d="M300 280 C 300 220 300 170 300 108"/>
-            <path class="flow" d="M300 280 C 300 344 300 392 300 452"/>
-            <path d="M148 168 C 210 128 250 112 300 108" stroke-opacity=".35"/>
-            <path d="M470 186 C 430 132 372 110 300 108" stroke-opacity=".35"/>
-            <path d="M176 424 C 218 456 258 462 300 452" stroke-opacity=".3"/>
-            <path d="M452 404 C 414 444 358 458 300 452" stroke-opacity=".3"/>
-          </g>
-
-          <!-- chip -->
-          <g transform="translate(300 280)">
-            <rect x="-46" y="-46" width="92" height="92" rx="14" fill="#0c1a2a" stroke="#f7a6c2" stroke-opacity=".55"/>
-            <rect x="-28" y="-28" width="56" height="56" rx="8" fill="none" stroke="#f7a6c2" stroke-opacity=".28"/>
-            <path d="M-16 0h32M0 -16v32" stroke="#f7a6c2" stroke-opacity=".5"/>
-            <g stroke="#b8a6f7" stroke-opacity=".7" stroke-width="2" stroke-linecap="round">
-              <path d="M-58 -24h-10M-58 0h-10M-58 24h-10M58 -24h10M58 0h10M58 24h10"/>
-              <path d="M-24 -58v-10M0 -58v-10M24 -58v-10M-24 58v10M0 58v10M24 58v10"/>
-            </g>
-          </g>
-
-          <!-- nodes -->
-          <g>
-            <circle class="node-pulse" cx="148" cy="168" r="4" fill="#f7a6c2"/>
-            <circle class="node-pulse d2" cx="470" cy="186" r="4" fill="#b8a6f7"/>
-            <circle class="node-pulse d3" cx="176" cy="424" r="4" fill="#f7a6c2"/>
-            <circle class="node-pulse" cx="452" cy="404" r="4" fill="#b8a6f7"/>
-            <circle class="node-pulse d2" cx="300" cy="108" r="4" fill="#f7a6c2"/>
-            <circle class="node-pulse d3" cx="300" cy="452" r="4" fill="#b8a6f7"/>
-          </g>
-
-          <g fill="none" stroke="#9db0c6" stroke-opacity=".22">
-            <rect x="136" y="156" width="24" height="24" rx="5"/>
-            <rect x="458" y="174" width="24" height="24" rx="5"/>
-            <rect x="164" y="412" width="24" height="24" rx="5"/>
-            <rect x="440" y="392" width="24" height="24" rx="5"/>
-            <rect x="288" y="96" width="24" height="24" rx="5"/>
-            <rect x="288" y="440" width="24" height="24" rx="5"/>
-          </g>
-        </svg>
-        </div>
         <figure class="arch">
           <img src="img/portrait-full.jpg" alt="Febronia Marco on a staircase, wearing pink" width="760" height="1066">
         </figure>
