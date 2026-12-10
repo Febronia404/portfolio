@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" role="img" aria-label="Drawing of the network attack detection app: flows marked normal or attack, and the path from an uploaded CSV to a verdict">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#16283d"/>
+      <stop offset="1" stop-color="#0b1624"/>
+    </linearGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" fill="none" stroke="#e9a3bb" stroke-opacity="0.05"/>
+    </pattern>
+    <style>
+      .mono{font-family:"DejaVu Sans Mono",Menlo,Consolas,monospace}
+      .lbl{font-family:"DejaVu Sans Mono",Menlo,Consolas,monospace;letter-spacing:2.4px;text-transform:uppercase}
+    </style>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg)"/>
+  <rect width="1200" height="700" fill="url(#grid)"/>
+
+  <text x="64" y="92" class="lbl" fill="#e9a3bb" font-size="25">Network attack detection</text>
+  <text x="64" y="134" class="mono" fill="#6d90ad" font-size="21">CIC-IDS2017 · binary classifier · Streamlit</text>
+  <line x1="64" y1="166" x2="1136" y2="166" stroke="#2c4866" stroke-width="1.6"/>
+
+  <g>
+    <rect x="64" y="196" width="244" height="88" rx="12" fill="none" stroke="#2c4866" stroke-width="1.8"/>
+    <text x="84" y="230" class="lbl" fill="#e9a3bb" font-size="14">1 · upload</text>
+    <text x="84" y="264" class="mono" fill="#d7e6f2" font-size="21">CSV of flows</text>
+  </g>
+  <g>
+    <rect x="340" y="196" width="244" height="88" rx="12" fill="none" stroke="#2c4866" stroke-width="1.8"/>
+    <text x="360" y="230" class="lbl" fill="#e9a3bb" font-size="14">2 · clean</text>
+    <text x="360" y="264" class="mono" fill="#d7e6f2" font-size="21">drop IPs, times</text>
+  </g>
+  <g>
+    <rect x="616" y="196" width="244" height="88" rx="12" fill="none" stroke="#2c4866" stroke-width="1.8"/>
+    <text x="636" y="230" class="lbl" fill="#e9a3bb" font-size="14">3 · predict</text>
+    <text x="636" y="264" class="mono" fill="#d7e6f2" font-size="21">best of three</text>
+  </g>
+  <g>
+    <rect x="892" y="196" width="244" height="88" rx="12" fill="none" stroke="#e9a3bb" stroke-width="1.8"/>
+    <text x="912" y="230" class="lbl" fill="#e9a3bb" font-size="14">4 · verdict</text>
+    <text x="912" y="264" class="mono" fill="#d7e6f2" font-size="21">normal or attack</text>
+  </g>
+  <path d="M312 240 h18" stroke="#6d90ad" stroke-width="1.8"/>
+  <path d="M326 234 l8 6 -8 6" fill="none" stroke="#6d90ad" stroke-width="1.8"/>
+  <path d="M588 240 h18" stroke="#6d90ad" stroke-width="1.8"/>
+  <path d="M602 234 l8 6 -8 6" fill="none" stroke="#6d90ad" stroke-width="1.8"/>
+  <path d="M864 240 h18" stroke="#6d90ad" stroke-width="1.8"/>
+  <path d="M878 234 l8 6 -8 6" fill="none" stroke="#6d90ad" stroke-width="1.8"/>
+
+  <text x="64" y="330" class="lbl" fill="#6d90ad" font-size="15">Flow</text>
+  <text x="640" y="330" class="lbl" fill="#6d90ad" font-size="15">Port</text>
+  <text x="930" y="330" class="lbl" fill="#6d90ad" font-size="15">Verdict</text>
+  <g>
+    <line x1="64" y1="408" x2="1136" y2="408" stroke="#2c4866" stroke-opacity="0.5" stroke-width="1"/>
+    <text x="64" y="372" class="mono" fill="#d7e6f2" font-size="27">10.0.0.14 → 172.16.0.1</text>
+    <text x="640" y="372" class="mono" fill="#8aa8c0" font-size="27">445/tcp</text>
+    <rect x="930" y="345" width="160" height="40" rx="20" fill="none" stroke="#e9a3bb" stroke-width="1.8"/>
+    <text x="1010" y="374" class="mono" fill="#e9a3bb" font-size="18" text-anchor="middle" letter-spacing="2.2">ATTACK</text>
+  </g>
+  <g>
+    <line x1="64" y1="478" x2="1136" y2="478" stroke="#2c4866" stroke-opacity="0.5" stroke-width="1"/>
+    <text x="64" y="442" class="mono" fill="#d7e6f2" font-size="27">10.0.0.31 → 10.0.0.9</text>
+    <text x="640" y="442" class="mono" fill="#8aa8c0" font-size="27">80/tcp</text>
+    <rect x="930" y="415" width="160" height="40" rx="20" fill="none" stroke="#6d90ad" stroke-width="1.8"/>
+    <text x="1010" y="444" class="mono" fill="#6d90ad" font-size="18" text-anchor="middle" letter-spacing="2.2">NORMAL</text>
+  </g>
+  <g>
+    <line x1="64" y1="548" x2="1136" y2="548" stroke="#2c4866" stroke-opacity="0.5" stroke-width="1"/>
+    <text x="64" y="512" class="mono" fill="#d7e6f2" font-size="27">10.0.0.22 → 52.84.11.7</text>
+    <text x="640" y="512" class="mono" fill="#8aa8c0" font-size="27">443/tcp</text>
+    <rect x="930" y="485" width="160" height="40" rx="20" fill="none" stroke="#6d90ad" stroke-width="1.8"/>
+    <text x="1010" y="514" class="mono" fill="#6d90ad" font-size="18" text-anchor="middle" letter-spacing="2.2">NORMAL</text>
+  </g>
+  <g>
+    <line x1="64" y1="618" x2="1136" y2="618" stroke="#2c4866" stroke-opacity="0.5" stroke-width="1"/>
+    <text x="64" y="582" class="mono" fill="#d7e6f2" font-size="27">10.0.0.14 → 172.16.0.1</text>
+    <text x="640" y="582" class="mono" fill="#8aa8c0" font-size="27">22/tcp</text>
+    <rect x="930" y="555" width="160" height="40" rx="20" fill="none" stroke="#e9a3bb" stroke-width="1.8"/>
+    <text x="1010" y="584" class="mono" fill="#e9a3bb" font-size="18" text-anchor="middle" letter-spacing="2.2">ATTACK</text>
+  </g>
+  <g>
+    <line x1="64" y1="688" x2="1136" y2="688" stroke="#2c4866" stroke-opacity="0.5" stroke-width="1"/>
+    <text x="64" y="652" class="mono" fill="#d7e6f2" font-size="27">10.0.0.48 → 10.0.0.5</text>
+    <text x="640" y="652" class="mono" fill="#8aa8c0" font-size="27">53/udp</text>
+    <rect x="930" y="625" width="160" height="40" rx="20" fill="none" stroke="#6d90ad" stroke-width="1.8"/>
+    <text x="1010" y="654" class="mono" fill="#6d90ad" font-size="18" text-anchor="middle" letter-spacing="2.2">NORMAL</text>
+  </g>
+</svg>

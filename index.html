@@ -96,8 +96,11 @@
   .about{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start}
   .about p{color:var(--soft);margin:0 0 16px;font-size:1.02rem}
   .about .card{border-left:2px solid var(--rose);padding-left:26px}
-  .skl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
-  .skl span{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink);background:var(--blush);border-radius:999px;padding:7px 13px}
+  .skl{display:grid;gap:13px;margin:0 0 22px}
+  .skrow{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:center}
+  .skrow .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--soft)}
+  .skrow .v{display:flex;flex-wrap:wrap;gap:6px}
+  .skrow .v span{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:var(--blush);border-radius:999px;padding:6px 11px}
   .now{font-size:.95rem;color:var(--soft);margin:0 0 14px}
   .now b{color:var(--rose-ink);font-weight:500}
   .gh{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
@@ -204,23 +207,22 @@
     <div class="wrap">
       <span class="label">Selected work</span>
       <div class="shead">
-        <h2>Five projects, with the code.</h2>
+        <h2>Five projects, in detail.</h2>
         <p>Robotics, machine learning and the tools I use myself. Open any one for the detail.</p>
       </div>
 
       <div class="rows">
 
-        <article class="row rv" id="p-ron">
-          <div class="shot phone"><img src="img/ron-home.png" alt="RON home screen"></div>
+        <article class="row rv" id="p-network">
+          <div class="shot wide"><img src="img/network.svg" alt="Drawing of the network attack detection app: a table of network flows marked normal or attack, and the pipeline from an uploaded CSV to a verdict"></div>
           <div class="body">
-            <span class="kind">Phone app · solo</span>
-            <h3>RON</h3>
-            <p>An offline phone app for tasks, exams and expenses.</p>
-            <div class="chips"><span>JavaScript</span><span>Service worker</span><span>localStorage</span></div>
+            <span class="kind">ML course project · team</span>
+            <h3>Network attack detection</h3>
+            <p>An app that reads a file of network flows and marks each one normal or an attack.</p>
+            <div class="chips"><span>Python</span><span>scikit-learn</span><span>Streamlit</span><span>CIC-IDS2017</span></div>
             <div class="links">
-              <button data-open="ron">Details</button>
-              <a href="https://febronia404.github.io/ron-app/" target="_blank" rel="noopener">Live</a>
-              <a href="https://github.com/Febronia404/ron-app" target="_blank" rel="noopener">Code</a>
+              <button data-open="network">Details</button>
+              <a href="https://github.com/Febronia404/machine-learning" target="_blank" rel="noopener">Code</a>
             </div>
           </div>
         </article>
@@ -271,9 +273,9 @@
         <article class="row rv" id="p-robotics">
           <div class="shot"><img src="img/robotics.svg" alt="Drawing of a robot car with an arm, a line-follower track and a maze"></div>
           <div class="body">
-            <span class="kind">Robotics · coursework and competition</span>
-            <h3>Robotics builds</h3>
-            <p>A robot car with an arm, a line follower, a maze robot, and logic circuits.</p>
+            <span class="kind">Robotics · competition and coursework</span>
+            <h3>Robot car with an arm</h3>
+            <p>A four-wheel car with a servo arm, built with team AURA for the PLAZA V2 competition.</p>
             <div class="chips"><span>Microcontrollers</span><span>Motors</span><span>Servos</span><span>Digital logic</span></div>
             <div class="links">
               <button data-open="robotics">Details</button>
@@ -291,11 +293,14 @@
       <div class="about">
         <div class="rv">
           <p>I am in my second year of artificial intelligence at Kafrelsheikh University. I started with robots and logic circuits, moved into machine learning, and build software when something in my day needs it.</p>
-          <p>I also work in a team on a network attack detection project for my ML course, and I am on the robotics committee at IEEE Kafrelsheikh.</p>
+          <p>I am on the robotics committee at IEEE Kafrelsheikh.</p>
         </div>
         <div class="card rv">
           <div class="skl">
-            <span>Python</span><span>C++</span><span>JavaScript</span><span>scikit-learn</span><span>pandas</span><span>Qt</span><span>Git</span><span>Arduino</span><span>ESP32</span>
+            <div class="skrow"><span class="k">Languages</span><span class="v"><span>Python</span><span>C++</span><span>JavaScript</span></span></div>
+            <div class="skrow"><span class="k">ML / data</span><span class="v"><span>scikit-learn</span><span>pandas</span></span></div>
+            <div class="skrow"><span class="k">Tools</span><span class="v"><span>Qt</span><span>Git</span></span></div>
+            <div class="skrow"><span class="k">Hardware</span><span class="v"><span>Arduino</span><span>ESP32</span></span></div>
           </div>
           <p class="now"><b>Currently learning</b> OOP in C++ with a Qt project, and competitive programming with ICPC Kafrelsheikh.</p>
           <p class="gh"><a href="https://github.com/Febronia404" target="_blank" rel="noopener"><span id="gh-count">GitHub</span></a></p>
@@ -346,18 +351,19 @@
 
 <script>
   const P = {
-    ron: {
-      kind: 'Phone app · solo',
-      title: 'RON',
-      img: 'img/ron-home.png',
-      lead: 'Tasks, exams, subjects, expenses and ideas in one app, saved on the phone.',
+    network: {
+      kind: 'ML course project · team',
+      title: 'Network attack detection',
+      img: 'img/network.svg',
+      lead: 'Normal or attack, from the numbers on each network flow, with the addresses and times taken out.',
       list: [
-        'One page: HTML, CSS and JavaScript, no framework and no build step.',
-        'Installs to the home screen with a service worker and works with no internet.',
-        'Data stays in localStorage under ron.v1.* keys, so nothing leaves the device.',
-        'Reminders use the Notification API and show what was missed when the app reopens.'
+        'A Machine Learning course project with teammates. My part was the repository and the app; the three models and the training notebook were their work, and I say that plainly.',
+        'Three models were trained and compared on CIC-IDS2017, the labelled traffic dataset from the Canadian Institute for Cybersecurity.',
+        'The Streamlit app loads the saved pipeline and classifies an uploaded CSV of flows, or a built-in sample of rows.',
+        'The saved pipeline already holds the scaling step, so the app only fixes the column names, keeps the features in the same order and drops rows with missing or infinite values.',
+        'It runs locally with one command, streamlit run app.py.'
       ],
-      links: [['Live app','https://febronia404.github.io/ron-app/'],['Code','https://github.com/Febronia404/ron-app']]
+      links: [['Code','https://github.com/Febronia404/machine-learning']]
     },
     microbus: {
       kind: 'Web page · solo',
@@ -401,12 +407,11 @@
       links: [['Code','https://github.com/Febronia404/wifi-object-sensing']]
     },
     robotics: {
-      kind: 'Robotics · coursework and competition',
-      title: 'Robotics builds',
+      kind: 'Robotics · competition and coursework',
+      title: 'Robot car with an arm',
       img: 'img/robotics.svg',
-      lead: 'Four builds from coursework and one competition, with no screenshots, so they are drawn here.',
+      lead: 'Four wheels driven by DC motors, an arm moved by servos, one board coordinating both. Entered in the PLAZA V2 competition with team AURA and placed in the top 16, May 2026.',
       list: [
-        'Robot car with an arm: four wheels driven by DC motors, an arm moved by servos, one board coordinating both. Entered in the PLAZA V2 competition with team AURA and placed in the top 16, May 2026.',
         'Line follower: two light sensors underneath, and the car decides each turn as it reaches it. No camera and no stored route.',
         'Maze robot: detects the wall ahead and turns the right amount before the next corridor.',
         'Digital logic: truth table, gates that match it, then simplification until the circuit uses fewer of them.'
