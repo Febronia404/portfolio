@@ -14,8 +14,8 @@
     --navy:#080f1c;
     --navy-2:#0b1524;
     --panel:#0e1a2b;
-    --mint:#6fe9c6;
-    --mint-deep:#3fc9a6;
+    --mint:#f7a6c2;
+    --mint-deep:#ffc6d8;
     --lav:#b8a6f7;
     --lav-soft:#cdc0ff;
     --ink:#eaf1f9;
@@ -36,9 +36,9 @@
     -webkit-font-smoothing:antialiased;
     background-image:
       radial-gradient(circle at 1px 1px, rgba(157,176,198,.055) 1px, transparent 0),
-      radial-gradient(1200px 700px at 78% -8%, rgba(111,233,198,.10), transparent 62%),
+      radial-gradient(1200px 700px at 78% -8%, rgba(247,166,194,.10), transparent 62%),
       radial-gradient(900px 600px at 8% 12%, rgba(184,166,247,.09), transparent 60%),
-      radial-gradient(700px 500px at 50% 110%, rgba(111,233,198,.05), transparent 65%);
+      radial-gradient(700px 500px at 50% 110%, rgba(247,166,194,.05), transparent 65%);
     background-attachment:fixed;
     background-size:34px 34px,auto,auto,auto;
   }
@@ -47,7 +47,7 @@
   img{max-width:100%;display:block}
   h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;margin:0}
   p{margin:0}
-  ::selection{background:rgba(111,233,198,.28)}
+  ::selection{background:rgba(247,166,194,.28)}
   :focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:4px}
 
   .wrap{max-width:1180px;margin:0 auto;padding:0 40px}
@@ -59,7 +59,7 @@
   .nav .inner{display:flex;align-items:center;justify-content:space-between;gap:28px;height:74px}
   .brand{display:flex;align-items:center;gap:12px;color:var(--ink);font-family:var(--serif);font-size:1.35rem}
   .brand:hover{color:var(--ink)}
-  .brand i{width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(111,233,198,.16);display:block}
+  .brand i{width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(247,166,194,.16);display:block}
   .nav nav{display:flex;gap:34px;font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase}
   .nav nav a{color:var(--soft);position:relative;padding:6px 0}
   .nav nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--mint);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
@@ -67,7 +67,7 @@
   .nav nav a:hover::after,.nav nav a.active::after{transform:scaleX(1)}
   .nav nav a.active{color:var(--mint)}
   .nav .cv{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);background:var(--mint);padding:12px 20px;border-radius:999px;transition:background .25s var(--ease),transform .25s var(--ease),box-shadow .25s var(--ease)}
-  .nav .cv:hover{background:var(--mint-deep);color:var(--navy);transform:translateY(-1px);box-shadow:0 10px 24px -12px rgba(111,233,198,.8)}
+  .nav .cv:hover{background:var(--mint-deep);color:var(--navy);transform:translateY(-1px);box-shadow:0 10px 24px -12px rgba(247,166,194,.8)}
   .burger{display:none;background:none;border:1px solid var(--rule-2);border-radius:9px;padding:9px 11px;color:var(--ink);cursor:pointer}
   .burger span{display:block;width:18px;height:1.5px;background:currentColor;margin:4px 0;transition:transform .3s var(--ease),opacity .2s}
   .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
@@ -86,11 +86,15 @@
   .hero .acts{display:flex;flex-wrap:wrap;gap:14px;margin:38px 0 0}
   .btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:15px 26px;border-radius:999px;border:1px solid transparent;transition:background .28s var(--ease),color .28s var(--ease),border-color .28s var(--ease),transform .28s var(--ease),box-shadow .28s var(--ease)}
   .btn.primary{background:var(--mint);color:#06121c}
-  .btn.primary:hover{background:var(--mint-deep);color:#06121c;transform:translateY(-2px);box-shadow:0 16px 34px -18px rgba(111,233,198,.9)}
+  .btn.primary:hover{background:var(--mint-deep);color:#06121c;transform:translateY(-2px);box-shadow:0 16px 34px -18px rgba(247,166,194,.9)}
   .btn.ghost{border-color:var(--rule-2);color:var(--ink)}
   .btn.ghost:hover{border-color:var(--lav);color:var(--lav-soft);transform:translateY(-2px)}
   .btn svg{width:14px;height:14px}
-  .hero .art{position:relative;aspect-ratio:1/1;width:100%}
+  .hero .visual{position:relative;display:flex;align-items:center;justify-content:flex-end;min-height:500px}
+  .hero .art{position:absolute;left:-7%;top:50%;transform:translateY(-50%);width:63%;aspect-ratio:1/1;opacity:.9}
+  .hero .arch{position:relative;z-index:2;width:min(300px,55%);margin:0;aspect-ratio:1140/1600;border-radius:999px 999px 18px 18px;overflow:hidden;border:1px solid rgba(247,166,194,.4);background:#0b1524;box-shadow:0 44px 90px -55px #000,0 0 0 9px rgba(247,166,194,.045)}
+  .hero .arch img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform 1.2s var(--ease)}
+  .hero .arch:hover img{transform:scale(1.02)}
   .hero .art svg{width:100%;height:100%;overflow:visible}
   .node-pulse{animation:pulse 6s ease-in-out infinite;transform-origin:center}
   .node-pulse.d2{animation-delay:1.6s}
@@ -112,7 +116,7 @@
   .proj:first-of-type{border-top:0;padding-top:0}
   .proj.rev .shot{order:2}
   .shot{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--rule);background:linear-gradient(155deg,#101f33,#0a1421);aspect-ratio:16/11;transition:transform .5s var(--ease),border-color .5s var(--ease),box-shadow .5s var(--ease)}
-  .proj:hover .shot{transform:translateY(-4px);border-color:rgba(111,233,198,.34);box-shadow:0 26px 60px -38px rgba(0,0,0,.9)}
+  .proj:hover .shot{transform:translateY(-4px);border-color:rgba(247,166,194,.34);box-shadow:0 26px 60px -38px rgba(0,0,0,.9)}
   .shot img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform 1s var(--ease)}
   .proj:hover .shot img{transform:scale(1.035)}
   .shot.contain img{object-fit:contain;object-position:center center;padding:16px}
@@ -139,18 +143,18 @@
   .about p + p{margin-top:18px}
   .about strong{color:var(--ink);font-weight:500}
   .skills{display:grid;gap:16px;padding-left:26px;border-left:1px solid var(--rule)}
-  .srow{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:baseline}
+  .srow{display:grid;grid-template-columns:1fr;gap:8px}
   .srow .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
   .srow .v{display:flex;flex-wrap:wrap;gap:7px}
-  .srow .v span{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--ink);background:rgba(111,233,198,.07);border:1px solid rgba(111,233,198,.18);border-radius:999px;padding:5px 11px}
+  .srow .v span{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--ink);background:rgba(247,166,194,.07);border:1px solid rgba(247,166,194,.18);border-radius:999px;padding:5px 11px}
   .srow.lav .v span{background:rgba(184,166,247,.07);border-color:rgba(184,166,247,.2)}
   .learning{margin:26px 0 0;font-size:.95rem;color:var(--dim);font-weight:300}
   .learning b{color:var(--lav-soft);font-weight:500}
 
   /* achievements */
-  .ach{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-  .card{position:relative;padding:30px 30px 28px;border:1px solid var(--rule);border-radius:14px;background:linear-gradient(160deg,rgba(111,233,198,.05),rgba(255,255,255,.015));overflow:hidden;transition:transform .4s var(--ease),border-color .4s var(--ease)}
-  .card:hover{transform:translateY(-3px);border-color:rgba(111,233,198,.3)}
+  .ach{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{position:relative;padding:30px 30px 28px;border:1px solid var(--rule);border-radius:14px;background:linear-gradient(160deg,rgba(247,166,194,.05),rgba(255,255,255,.015));overflow:hidden;transition:transform .4s var(--ease),border-color .4s var(--ease)}
+  .card:hover{transform:translateY(-3px);border-color:rgba(247,166,194,.3)}
   .card.lav{background:linear-gradient(160deg,rgba(184,166,247,.06),rgba(255,255,255,.015))}
   .card.lav:hover{border-color:rgba(184,166,247,.34)}
   .card .figure{font-family:var(--serif);font-size:2.4rem;line-height:1;color:var(--mint)}
@@ -183,7 +187,9 @@
 
   @media (max-width:1000px){
     .hero .inner{grid-template-columns:1fr;gap:26px}
-    .hero .art{max-width:460px;margin:0 auto}
+    .hero .visual{min-height:440px;justify-content:center}
+    .hero .art{width:54%;left:2%}
+    .hero .arch{width:min(300px,48%)}
     .hero{padding:88px 0 72px}
     .proj{grid-template-columns:1fr;gap:26px;padding:42px 0}
     .proj.rev .shot{order:0}
@@ -201,12 +207,13 @@
     .burger{display:block}
     .nav .cv{display:none}
     .hero{padding:56px 0 64px}
-    .hero .art{max-width:300px}
+    .hero .visual{min-height:0;margin-top:8px}
+    .hero .art{width:100%;left:0;opacity:.5}
+    .hero .arch{width:min(240px,64%)}
     .hero h1{font-size:clamp(2.5rem,9vw,3.2rem)}
     .sec{padding:68px 0}
     .sec-head{flex-direction:column;align-items:flex-start;gap:10px;margin-bottom:36px}
     .builds li{grid-template-columns:1fr;gap:2px}
-    .srow{grid-template-columns:1fr;gap:6px}
     .contact{padding:72px 0 64px}
   }
   @media (prefers-reduced-motion:reduce){
@@ -249,16 +256,17 @@
         </div>
       </div>
 
-      <div class="art rv d2" aria-hidden="true">
+      <div class="visual rv d2">
+        <div class="art" aria-hidden="true">
         <svg viewBox="50 30 500 500" role="presentation">
           <defs>
             <linearGradient id="ln" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#6fe9c6" stop-opacity=".85"/>
+              <stop offset="0" stop-color="#f7a6c2" stop-opacity=".85"/>
               <stop offset="1" stop-color="#b8a6f7" stop-opacity=".55"/>
             </linearGradient>
             <radialGradient id="glow" cx="50%" cy="50%" r="50%">
-              <stop offset="0" stop-color="#6fe9c6" stop-opacity=".22"/>
-              <stop offset="1" stop-color="#6fe9c6" stop-opacity="0"/>
+              <stop offset="0" stop-color="#f7a6c2" stop-opacity=".22"/>
+              <stop offset="1" stop-color="#f7a6c2" stop-opacity="0"/>
             </radialGradient>
           </defs>
 
@@ -284,9 +292,9 @@
 
           <!-- chip -->
           <g transform="translate(300 280)">
-            <rect x="-46" y="-46" width="92" height="92" rx="14" fill="#0c1a2a" stroke="#6fe9c6" stroke-opacity=".55"/>
-            <rect x="-28" y="-28" width="56" height="56" rx="8" fill="none" stroke="#6fe9c6" stroke-opacity=".28"/>
-            <path d="M-16 0h32M0 -16v32" stroke="#6fe9c6" stroke-opacity=".5"/>
+            <rect x="-46" y="-46" width="92" height="92" rx="14" fill="#0c1a2a" stroke="#f7a6c2" stroke-opacity=".55"/>
+            <rect x="-28" y="-28" width="56" height="56" rx="8" fill="none" stroke="#f7a6c2" stroke-opacity=".28"/>
+            <path d="M-16 0h32M0 -16v32" stroke="#f7a6c2" stroke-opacity=".5"/>
             <g stroke="#b8a6f7" stroke-opacity=".7" stroke-width="2" stroke-linecap="round">
               <path d="M-58 -24h-10M-58 0h-10M-58 24h-10M58 -24h10M58 0h10M58 24h10"/>
               <path d="M-24 -58v-10M0 -58v-10M24 -58v-10M-24 58v10M0 58v10M24 58v10"/>
@@ -295,11 +303,11 @@
 
           <!-- nodes -->
           <g>
-            <circle class="node-pulse" cx="148" cy="168" r="4" fill="#6fe9c6"/>
+            <circle class="node-pulse" cx="148" cy="168" r="4" fill="#f7a6c2"/>
             <circle class="node-pulse d2" cx="470" cy="186" r="4" fill="#b8a6f7"/>
-            <circle class="node-pulse d3" cx="176" cy="424" r="4" fill="#6fe9c6"/>
+            <circle class="node-pulse d3" cx="176" cy="424" r="4" fill="#f7a6c2"/>
             <circle class="node-pulse" cx="452" cy="404" r="4" fill="#b8a6f7"/>
-            <circle class="node-pulse d2" cx="300" cy="108" r="4" fill="#6fe9c6"/>
+            <circle class="node-pulse d2" cx="300" cy="108" r="4" fill="#f7a6c2"/>
             <circle class="node-pulse d3" cx="300" cy="452" r="4" fill="#b8a6f7"/>
           </g>
 
@@ -312,6 +320,10 @@
             <rect x="288" y="440" width="24" height="24" rx="5"/>
           </g>
         </svg>
+        </div>
+        <figure class="arch">
+          <img src="img/portrait-full.jpg" alt="Febronia Marco on a staircase, wearing pink" width="760" height="1066">
+        </figure>
       </div>
     </div>
   </section>
@@ -320,7 +332,7 @@
     <div class="wrap">
       <div class="sec-head">
         <h2 class="rv">Selected <em>work</em></h2>
-        <span class="meta rv d1">Six projects</span>
+        <span class="meta rv d1">Five projects</span>
       </div>
 
       <article class="proj rv">
@@ -337,7 +349,6 @@
           </div>
         </div>
       </article>
-
       <article class="proj rev rv">
         <div class="shot contain"><img src="img/network.svg" alt="Drawing of a network flow table marked normal or attack, and the four steps from an uploaded CSV to a verdict"><span class="cap">Illustration, no screenshot</span></div>
         <div class="txt">
@@ -352,7 +363,6 @@
           </div>
         </div>
       </article>
-
       <article class="proj rv">
         <div class="shot phone"><img src="img/weather-app.png" alt="Weather desktop app showing current conditions and a five-day forecast"><span class="cap">Real screenshot</span></div>
         <div class="txt">
@@ -367,7 +377,6 @@
           </div>
         </div>
       </article>
-
       <article class="proj rev rv">
         <div class="shot"><img src="img/microbus.png" alt="Sun-side microbus page showing a route map and the shaded side of the vehicle"><span class="cap">Real screenshot</span></div>
         <div class="txt">
@@ -385,29 +394,10 @@
           </div>
         </div>
       </article>
-
       <article class="proj rv">
-        <div class="shot phone"><img src="img/ron-home.png" alt="RON home screen with its task, exams, subjects and expenses tiles"><span class="cap">Real screenshot</span></div>
-        <div class="txt">
-          <span class="idx">05</span>
-          <h3>RON</h3>
-          <p>An offline productivity app for tasks, exams and expenses. It installs to the phone's home screen and keeps everything on the device.</p>
-          <ul class="tags"><li>JavaScript</li><li>Service worker</li><li>localStorage</li></ul>
-          <div class="plinks">
-            <a href="https://febronia404.github.io/ron-app/" target="_blank" rel="noopener">Live
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-            <a href="https://github.com/Febronia404/ron-app" target="_blank" rel="noopener">Code
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <article class="proj rev rv">
         <div class="shot contain"><img src="img/robotics.svg" alt="Drawing of a robot car with an arm, a line-follower track and a maze grid"><span class="cap">Illustration, no screenshots</span></div>
         <div class="txt">
-          <span class="idx">06</span>
+          <span class="idx">05</span>
           <h3>Robotics Builds <span class="badge">Competition + coursework</span></h3>
           <p>Hardware I built and programmed, with the competition work kept apart from the coursework.</p>
           <ul class="builds">
@@ -434,10 +424,12 @@
           <p>I sit on the <strong>IEEE Kafr El-Sheikh Robotics Committee</strong>, so most of what I build starts as hardware: motors, boards and sensors, then the code that drives them. What I want next is AI engineering, where a model ships inside something people actually use.</p>
         </div>
         <div class="skills rv d1">
-          <div class="srow"><span class="k">Languages</span><span class="v"><span>Python</span><span>C++</span><span>JavaScript</span></span></div>
-          <div class="srow lav"><span class="k">Data and ML</span><span class="v"><span>NumPy</span><span>pandas</span><span>scikit-learn</span></span></div>
-          <div class="srow"><span class="k">Tools</span><span class="v"><span>Qt</span><span>Git</span><span>GitHub</span></span></div>
-          <div class="srow lav"><span class="k">Hardware</span><span class="v"><span>Arduino</span><span>ESP32</span></span></div>
+          <div class="srow"><span class="k">Programming</span><span class="v"><span>Python</span><span>C++</span><span>JavaScript</span><span>HTML</span><span>CSS</span></span></div>
+          <div class="srow lav"><span class="k">AI &amp; Machine Learning</span><span class="v"><span>NumPy</span><span>pandas</span><span>scikit-learn</span><span>Classification</span><span>Regression</span><span>Computer vision</span></span></div>
+          <div class="srow"><span class="k">Robotics &amp; Embedded</span><span class="v"><span>Arduino</span><span>ESP32</span><span>Sensors</span><span>Motors</span><span>Basic electronics</span><span>ESP-NOW</span><span>Wi-Fi CSI</span></span></div>
+          <div class="srow lav"><span class="k">Software</span><span class="v"><span>OOP</span><span>Qt 6</span><span>Git</span><span>GitHub</span><span>VS Code</span></span></div>
+          <div class="srow"><span class="k">Networking &amp; Security</span><span class="v"><span>Computer networks</span><span>Cisco Packet Tracer</span><span>Network protocols</span><span>Network attack detection</span></span></div>
+          <div class="srow lav"><span class="k">Tools</span><span class="v"><span>Arduino IDE</span><span>Google Colab</span></span></div>
           <p class="learning"><b>Currently learning</b> OOP in C++ through the Qt weather app, and competitive programming with ICPC Kafrelsheikh.</p>
         </div>
       </div>
@@ -448,7 +440,7 @@
     <div class="wrap">
       <div class="sec-head">
         <h2 class="rv">A few <em>highlights</em></h2>
-        <span class="meta rv d1">Two highlights</span>
+        <span class="meta rv d1">Three highlights</span>
       </div>
       <div class="ach">
         <div class="card rv">
@@ -460,6 +452,11 @@
           <div class="figure">IEEE</div>
           <h3>Kafr El-Sheikh Robotics Committee</h3>
           <p>Committee member alongside my coursework.</p>
+        </div>
+        <div class="card rv d2">
+          <div class="figure">KRT</div>
+          <h3>Kafr El-Sheikh Rising Team</h3>
+          <p>Electrical track, working through the team's weekly technical training.</p>
         </div>
       </div>
     </div>
