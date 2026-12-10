@@ -126,6 +126,8 @@
   dialog::backdrop{background:rgba(6,12,20,.72);backdrop-filter:blur(3px)}
   .dlg-head{position:relative;overflow:hidden;max-height:300px;background:#0a1420}
   .dlg-head img{width:100%;height:100%;object-fit:cover;object-position:top center}
+  .dlg-head.contain{height:300px;background:#0b1624}
+  .dlg-head.contain img{object-fit:contain;object-position:center center}
   .dlg-body{padding:30px 34px 34px}
   .dlg-body h3{font-family:var(--serif);font-weight:400;font-size:1.7rem;margin:0 0 6px;color:var(--plum)}
   .dlg-body .kind{margin-bottom:16px}
@@ -427,8 +429,16 @@
     btn.addEventListener('click', () => {
       const p = P[btn.dataset.open];
       if (!p) return;
-      document.getElementById('d-img').src = p.img;
-      document.getElementById('d-img').alt = p.title;
+      const head = document.querySelector('.dlg-head');
+      const im = document.getElementById('d-img');
+      im.classList.remove('loaded');
+      head.classList.remove('contain');
+      im.onload = () => {
+        head.classList.toggle('contain', im.naturalWidth / im.naturalHeight > 1.4);
+        im.classList.add('loaded');
+      };
+      im.src = p.img;
+      im.alt = p.title;
       set('d-kind', p.kind);
       set('d-title', p.title);
       set('d-lead', p.lead);
