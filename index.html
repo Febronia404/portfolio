@@ -120,6 +120,8 @@
   .proj:hover .shot img{transform:scale(1.035)}
   .shot.contain img{object-fit:contain;object-position:center center;padding:16px}
   .shot.phone img{object-fit:contain;object-position:center center;padding:20px 20px 0}
+  .shot .inset{position:absolute;right:10px;bottom:10px;width:44%;height:auto;aspect-ratio:16/11;object-fit:cover;object-position:center center;border-radius:10px;border:2px solid rgba(11,18,32,.92);box-shadow:0 10px 26px -10px rgba(0,0,0,.85)}
+  .proj:hover .shot .inset{transform:none}
   .cap{position:absolute;left:14px;bottom:13px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);background:rgba(11,18,32,.78);border:1px solid var(--rule);border-radius:999px;padding:5px 10px;backdrop-filter:blur(6px)}
   .txt .idx{font-family:var(--mono);font-size:11.5px;letter-spacing:.22em;color:var(--mint)}
   .txt h3{font-size:clamp(1.55rem,2.5vw,2.1rem);line-height:1.15;margin:12px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
@@ -197,6 +199,7 @@
     .ach{grid-template-columns:1fr}
   }
   @media (max-width:760px){
+    .shot .inset{width:44%;right:8px;bottom:8px;border-radius:8px}
     .wrap{padding:0 22px}
     .nav nav{position:absolute;top:74px;left:0;right:0;flex-direction:column;gap:0;background:rgba(11,18,32,.97);border-bottom:1px solid var(--rule);padding:8px 22px 18px;display:none}
     .nav nav.open{display:flex}
@@ -301,6 +304,39 @@
   .ach .card::after{content:"";position:absolute;top:-40%;bottom:-40%;left:0;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.12),transparent);transform:translateX(-260%) skewX(-18deg);transition:transform .9s var(--ease);pointer-events:none}
   .ach .card:hover::after{transform:translateX(520%) skewX(-18deg)}
 
+  /* ---------- motion pass 2: photos, frames, and the rest of the page ---------- */
+  /* every project photo drifts slowly inside its frame while the card is in view */
+  @keyframes kbScale{0%{scale:1.02}50%{scale:1.085}100%{scale:1.04}}
+  @keyframes kbScaleSoft{0%{scale:1.005}50%{scale:1.045}100%{scale:1.02}}
+  .proj.in .shot img{animation:kbScale 26s ease-in-out infinite alternate;animation-delay:var(--kbd,0s)}
+  .proj.in .shot.contain img,.proj.in .shot.phone img{animation-name:kbScaleSoft;animation-duration:34s}
+  /* the second photo in card 04 slides up into place a beat after the frame opens */
+  @keyframes insetIn{from{opacity:0;transform:translateY(18px) scale(.93)}to{opacity:1;transform:none}}
+  .proj.in .shot .inset{animation:insetIn 1.05s var(--ease) .6s both}
+  /* the frame breathes a soft pink glow */
+  @keyframes frameGlow{0%,100%{box-shadow:inset 0 0 0 1px rgba(255,79,154,.14),inset 0 0 34px rgba(255,79,154,.05)}50%{box-shadow:inset 0 0 0 1px rgba(255,179,209,.38),inset 0 0 66px rgba(255,79,154,.13)}}
+  .proj.in .shot::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;animation:frameGlow 8.5s ease-in-out infinite}
+  /* the team badge takes a slow pass of light */
+  @keyframes badgeShine{0%,84%{transform:translateX(-240%) skewX(-18deg)}100%{transform:translateX(420%) skewX(-18deg)}}
+  .badge{position:relative;overflow:hidden}
+  .proj.in .badge::after{content:"";position:absolute;top:-40%;bottom:-40%;left:0;width:50%;background:linear-gradient(100deg,transparent,rgba(255,179,209,.5),transparent);animation:badgeShine 7.5s var(--ease) infinite;pointer-events:none}
+  /* code links: the arrow nudges on hover */
+  .plinks a svg{transition:transform .3s var(--ease)}
+  .plinks a:hover svg{transform:translate(2px,-2px)}
+  /* about: the two paragraphs settle one after the other */
+  .about .rv.in p{animation:riseIn .9s var(--ease) both}
+  .about .rv.in p:nth-child(1){animation-delay:.05s}
+  .about .rv.in p:nth-child(2){animation-delay:.16s}
+  /* contact: heading and line, then the pills one by one */
+  .contact .rv.in h2{animation:riseIn .9s var(--ease) both}
+  .contact .rv.in p{animation:riseIn .9s var(--ease) .1s both}
+  .clinks.rv.in a{animation:riseIn .8s var(--ease) both}
+  .clinks.rv.in a:nth-child(1){animation-delay:.18s}
+  .clinks.rv.in a:nth-child(2){animation-delay:.26s}
+  .clinks.rv.in a:nth-child(3){animation-delay:.34s}
+  /* header settles in on load */
+  .nav .inner{animation:riseIn .8s var(--ease) both}
+
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{animation:none!important;transition:none!important}
@@ -391,7 +427,7 @@
         </div>
       </article>
       <article class="proj rev rv">
-        <div class="shot"><img src="img/smart-bin-cam.jpg" alt="The ESP32-CAM mounted on top of the wooden post, with its jumper wires running down toward the breadboard"></div>
+        <div class="shot"><img src="img/smart-bin-cam.jpg" alt="The ESP32-CAM mounted on top of the wooden post, with its jumper wires running down toward the breadboard"><img class="inset" src="img/smart-bin-inside.jpg" alt="Inside the sorter: the chute, the servo with its white horn, and the sorted cans on the tray"></div>
         <div class="txt">
           <span class="idx">04</span>
           <h3>Smart Waste Sorting Basket <span class="badge">Team &middot; AIP Team</span></h3>
@@ -524,7 +560,7 @@
 </main>
 
 <footer>
-  <div class="wrap inner">
+  <div class="wrap inner rv">
     <span>© 2026 Febronia Marco</span>
     <a href="#top">Back to top</a>
   </div>
@@ -609,6 +645,31 @@
         shot.style.removeProperty('--ty');
       });
     });
+  }
+
+  // photos drift against the scroll inside their frame (gentle parallax)
+  if (!reduce) {
+    document.querySelectorAll('.proj').forEach((card, i) => {
+      card.style.setProperty('--kbd', '-' + (i * 4.3).toFixed(1) + 's');
+    });
+    let raf = null;
+    const parallax = () => {
+      raf = null;
+      const vh = innerHeight;
+      document.querySelectorAll('.proj').forEach(card => {
+        const r = card.getBoundingClientRect();
+        if (r.bottom < -120 || r.top > vh + 120) return;
+        const p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / vh));
+        const img = card.querySelector('.shot img');
+        if (img) img.style.translate = '0 ' + (-p * 11).toFixed(2) + 'px';
+        const ins = card.querySelector('.shot .inset');
+        if (ins) ins.style.translate = '0 ' + (p * 8).toFixed(2) + 'px';
+      });
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(parallax); };
+    addEventListener('scroll', kick, { passive: true });
+    addEventListener('resize', kick);
+    parallax();
   }
 
   // active nav item
