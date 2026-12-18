@@ -592,6 +592,19 @@
     items.forEach(el => el.classList.add('in'));
   }
 
+  // the footer sits at the very bottom, where the main observer's bottom margin can never reach it
+  const foot = document.querySelector('footer .inner');
+  if (foot) {
+    if (!reduce && 'IntersectionObserver' in window) {
+      const fio = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); fio.disconnect(); }
+      }), { threshold: 0 });
+      fio.observe(foot);
+    } else {
+      foot.classList.add('in');
+    }
+  }
+
   // scroll progress
   const bar = document.getElementById('progress');
   const setProgress = () => {
