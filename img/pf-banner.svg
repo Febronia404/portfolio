@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" width="900" height="320" role="img" aria-label="Four project cards slide in one after another on a dark navy field with pink accents"><title>Portfolio banner</title><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1220"/><stop offset="1" stop-color="#141B2E"/></linearGradient></defs><style>
-    .c1{animation:in1 8s cubic-bezier(.2,.7,.3,1) infinite}
-    .c2{animation:in2 8s cubic-bezier(.2,.7,.3,1) infinite}
-    .c3{animation:in3 8s cubic-bezier(.2,.7,.3,1) infinite}
-    .c4{animation:in4 8s cubic-bezier(.2,.7,.3,1) infinite}
+    .c1{animation:in1 8s cubic-bezier(.2,.7,.3,1) infinite;animation-delay:-4s}
+    .c2{animation:in2 8s cubic-bezier(.2,.7,.3,1) infinite;animation-delay:-4s}
+    .c3{animation:in3 8s cubic-bezier(.2,.7,.3,1) infinite;animation-delay:-4s}
+    .c4{animation:in4 8s cubic-bezier(.2,.7,.3,1) infinite;animation-delay:-4s}
     .bar{animation:bar 8s ease-in-out infinite}
     .fl1{animation:fl 5s ease-in-out infinite}
     .fl2{animation:fl 6.5s ease-in-out infinite;animation-delay:-1.4s}
